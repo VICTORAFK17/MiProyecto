@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>WORK IT SAFE</title> 
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0"/>
+    <!-- Estilos -->
+    <link rel="shortcut icon" href="../../../resources/img/logo.png"/>
+    <link href="../../../resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../../resources/css/css.index_principal/animate.css" rel="stylesheet" type="text/css"/>
+    <link href="../../../resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_ing/estilos-i-8.css" rel="stylesheet" type="text/css"/>
+</h:head>  
+<h:body>
+    <div class="container" >
+        <h:form class="formulario animated fadeInDown" id="formEjemplo"><br></br>
+            <h:inputHidden id="idFichaTrabajadorObra" value="#{fichaTOControler.fichaTObra.idFichaTrabajadorObra}"></h:inputHidden>    
+            <h1 class="animated  fadeInDown">#{pagesIng.ActualizarPer}</h1>
+            <div class="contenedor">
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-id-card  icon" value=" #{pagesIng.documenttrabajador}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control"  value="#{fichaTOControler.fichaT.idfichatrabajador}">
+                        <f:selectItems value="#{fichaTOControler.listaFTrabajador}"
+                                           var="tipos" 
+                                           itemValue="#{tipos.idfichatrabajador}"
+                                           itemLabel="#{tipos.documento}"/>
+                    </h:selectOneMenu>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-calendar-alt icon" for="fechadeingreso" value=" #{pagesIng.fechaingreso}"></h:outputLabel>
+                    <h:inputText a:type="date" class="form-control" id="fechadeingreso" value="#{fichaTOControler.fichaTObra.fechaingreso}" required="true">
+                        <f:convertDateTime pattern="yyyy-mm-dd" ></f:convertDateTime>
+                    </h:inputText>
+                    <h:message for="fechadeingreso" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-search-location icon" value=" #{pagesIng.Direccioobra}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control"  value="#{fichaTOControler.fichaO.idObra}">
+                        <f:selectItems value="#{fichaTOControler.listaFObra}"
+                                           var="tipos" 
+                                           itemValue="#{tipos.idObra}"
+                                           itemLabel="#{tipos.direccionObra}"/>
+                    </h:selectOneMenu>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-business-time icon" value=" #{pagesIng.horarios}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control"  value="#{fichaTOControler.hor.idHorario}">
+                        <f:selectItems value="#{fichaTOControler.listaHorarios}"
+                                           var="tiposE" 
+                                           itemValue="#{tiposE.idHorario}"
+                                           itemLabel="#{tiposE.horario}"/>
+                    </h:selectOneMenu>
+                </div>
+                <p>
+                    <h:form>
+                        <h:commandButton class="button" action="index_ingeniero" actionListener="#{fichaTOControler.editarFichaO()}" id="btnLimpiar" value="#{pagesIng.Actualizar}"></h:commandButton><br />
+                        <a class="button" href="index_ingeniero.xhtml" style="text-decoration: none" >#{indexEt.Volver}</a> <br /> <br />     
+                    </h:form>
+                </p>
+            </div>
+        </h:form>
+    </div>    
+</h:body>
+</html>

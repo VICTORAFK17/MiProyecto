@@ -1,0 +1,632 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+<h:head>
+    <meta charset="utf-8"></meta>      
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0" />
+    <title>CAPITAL</title>
+    <!-- Estilos -->
+    <link rel="shortcut icon" href="resources/img/capital.jpg"></link>
+    <link href="resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="resources/css/css.index_principal/estilos.css" rel="stylesheet" type="text/css"/>
+    <link href="resources/css/css.index_principal/main.css" rel="stylesheet" type="text/css"/>
+    <link href="resources/font.css" rel="stylesheet" type="text/css"/>
+    <link href="resources/css/css.index_principal/slick.css" rel="stylesheet" type="text/css"/>
+    <link href="resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+    <link href="resources/css/css.index_principal/estilos-formularios-registro.css" rel="stylesheet" type="text/css"/>
+    <!-- Scripts -->
+    <script src="resources/js/jquery-3.4.1.slim.min.js" type="text/javascript"></script>
+    <script src="resources/js/jquery-1.10.2.min.js" type="text/javascript"></script>
+    <script src="resources/js/popper.min.js" type="text/javascript"></script>
+    <script src="resources/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="resources/js/dosventanas.js" type="text/javascript"></script>
+    <script src="resources/js/slick.js" type="text/javascript"></script>
+    <script src="resources/js/carrucel.js" type="text/javascript"></script>
+</h:head>
+    <h:body>
+     
+    <br></br><br></br><br></br>
+    
+    <!-- Titulos -->
+    <div class="container-fluid">
+        <div class="row">
+            <div class="c1 col-md-12"><h2>WORK IT SAFE</h2></div>
+        </div>
+        <div class="row">
+            <div class="c1 col-md-12"><h1>CONSTRUCTORA CAPITAL</h1></div>
+        </div> 
+    </div>   
+    
+    <br></br><br></br><br></br>
+    <!--
+    <div class="row ">
+        <div class="col-md-4">
+            <div class="alert alert-info">
+                <button class="close" data-dismiss="alert" ><span><i class="fas fa-times" /></span></button>
+                <h:messages globalOnly="true" showDetail="true" errorClass="text-danger" infoClass="text-success"/>
+            </div>
+        </div>
+    </div>
+    -->
+    <!-- Navegador -->
+    <div style="text-align: center; width: 100%"> 
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a  class="navbar-brand" target="_blank">WORK IT SAFE</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active ">
+                        <a class="nav-link fas fa-home icon" href="index.xhtml"> #{indexEt.Inicio} <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link fas fa-question icon" href="#section-2"> #{indexEt.Quienes} <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link fas fa-building icon" href="#section-3"> #{indexEt.Proyectos} <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item dropdown ">
+                        <a  style="cursor: pointer" class="nav-link dropdown-toggle fas fa-user-circle-o icon" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            #{indexEt.Iniciar}
+                        </a>
+                        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+                            <h:form>
+                                <a type="button" class="dropdown-item" data-toggle="modal" data-target="#registrar">#{indexEt.Registrar}</a>
+                                <a type="button" class="dropdown-item" data-toggle="modal" data-target="#iniciar">#{indexEt.Iniciar}</a>
+                            </h:form>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown  ">
+                        <a style="cursor: pointer" class="nav-link dropdown-toggle fas fa-globe icon" id="navbarDropdown" role="button" 
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" >
+                           #{pagesEti[languageServlet.idiomaSeleccionado.language]}
+                        </a>
+                        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+                            <h:form>
+                                <c:forEach items="#{languageServlet.idiomasSoportados}" var="idioma">
+                                    <h:commandLink class="dropdown-item" 
+                                           actionListener="#{languageServlet.cambiaridioma(idioma)}" 
+                                           value="#{pagesEti[idioma.language]}" > 
+                                    </h:commandLink>
+                                </c:forEach>
+                            </h:form>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+    </nav>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="registrar" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable" role="document">
+            <div style=" background: -webkit-linear-gradient(#ffd700, #6a6666);" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalScrollableTitle">#{indexEt.Registrar}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true"><i class="fas fa-times" /></span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <h:form  class="animated fadeInDown" >
+                        <div class="input-contenedor2">
+                            <h:outputLabel class="fas fa-envelope" for="correo" value=" #{indexEt.Correo}" />
+                            <h:inputText a:type="email" class="form-control" id="correo" a:placeholder="#{indexEt.CorreoT}" value="#{usuarioControler.usuario.correo}" required="true"  />
+                            <h:message for="correo" errorClass="text-danger"/>
+                        </div>
+                        <div class="input-contenedor2">
+                            <h:outputLabel for="pass" value=" #{indexEt.Contraseña}" class="fas fa-key"></h:outputLabel>            
+                            <h:inputSecret id="pass" value="#{usuarioControler.usuario.contraseña}" required="true" class="form-control"></h:inputSecret>
+                            <h:message for="pass" errorClass="text-danger"/>
+                        </div>      
+                        <div style="text-align: center">
+                            <h:commandButton class="button" actionListener="#{usuarioControler.registrarUsuario()}" value="#{indexEt.Registrar}"></h:commandButton>
+                        </div><br />
+                        <div style="text-align: center">
+                            <div style="color: white">
+                                #{indexEt.Aceptar} 
+                            </div>
+                        </div>
+                    </h:form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal -->
+    <div class="modal fade" id="iniciar" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable" role="document">
+            <div style=" background: -webkit-linear-gradient(#ffd700, #6a6666);" class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalScrollableTitle">#{indexEt.Iniciar}</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true"><i class="fas fa-times" /></span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <h:form  class="animated fadeInDown" >
+                        <div class="contenedor2">
+                            <div class="input-contenedor">
+                                <h:outputLabel for="email" value=" #{indexEt.Correo}" class="col-form-label fas fa-envelope"></h:outputLabel>            
+                                <h:inputText a:type="email" id="email" a:placeholder="#{indexEt.CorreoT}" value="#{loginControler.usuario.correo}" required="true" class="form-control"></h:inputText>
+                                <h:message for="email" errorClass="text-danger"/>
+                                <br></br>
+                            </div>
+                            <div class="input-contenedor2">
+                                <h:outputLabel for="pass" value=" #{indexEt.Contraseña}" class="col-form-label fas fa-key"></h:outputLabel>            
+                                <h:inputSecret id="pass" value="#{loginControler.usuario.contraseña}" required="true" class="form-control"></h:inputSecret>
+                                <h:message for="pass" errorClass="text-danger"/>
+                            </div>                
+                            <p style="text-align: center">
+                                <h:commandButton value="#{indexEt.Iniciar}" class="button" action="#{loginControler.iniciarSesion()}"/><br /><br />
+                                <a href="#" class="btn btn-link" style="color: white" data-toggle="modal" data-target="#olvidoC">  #{indexEt.Olvido}</a>
+                            </p>
+                        </div>
+                    </h:form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+        
+    <!-- Modal -->
+    <div class="modal fade" id="olvidoC" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable modal-sm" role="document">
+            <div style=" background: -webkit-linear-gradient(#ffd700, #6a6666);" class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="exampleModalScrollableTitle">#{indexEt.Olvido}</h6>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true"><i class="fas fa-times" /></span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <h:form  class="animated fadeInDown" >
+                        <div class="contenedor2">
+                            <div class="input-contenedor2">
+                                <h:outputLabel class="fas fa-envelope" for="correo" value=" #{indexEt.Correo}" />
+                                <h:inputText id="correo" a:placeholder="#{indexEt.CorreoT}" value="#{cambioContraseña.usuarios.correo}" required="true"  />
+                                <h:message for="correo" errorClass="text-danger"/>
+                            </div>
+                            <p style="text-align: center">
+                                <h:commandButton type="submit" class="button" action="#{cambioContraseña.cambiarClave()}" value="#{indexEt.Enviar}"></h:commandButton>
+                            </p>
+                        </div>
+                    </h:form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    
+    <!-- Quienes Somos -->
+    <div class="container-fluid animated fadeInDown">
+        <header class="c2 row">
+            <div class="col-md-12">
+                <img src="resources/img/capital.jpg" class="img-responsive img-thumbnail"></img>
+            </div>
+            <div class="c3 col-xs-12 col-sm-12 col-md-5 card animated fadeInDown" id="section-2"><br></br>
+                <h3>#{indexEt.Constructora}</h3>
+                <p>#{indexEt.P1}</p>
+            </div>    
+            <div class="col-xs-12 col-sm-12 col-md-5"></div><br></br>
+            <div class="col-xs-12 col-sm-12 col-md-5"></div><br></br>
+            <div class="c3 col-xs-12 col-sm-12 col-md-5 card "><br></br>
+                <h3>#{indexEt.Mision}</h3>
+                <p>#{indexEt.P2}</p>
+            </div>
+            <br></br><br></br>
+            <div class="c3 col-xs-12 col-sm-12 col-md-5 card"><br></br>
+                <h3>#{indexEt.Vision}</h3>
+                <p>#{indexEt.P3}</p>
+            </div>
+        </header>  
+    </div>
+    
+    <br></br>
+    
+    <!-- Titulo de Viviendas -->
+    <div class="container-fluid" id="section-3">
+        <header class="c2 row">
+            <div class="c7 col-xs-12 col-sm-12 col-md-12 col-md-offset-12"><br></br>
+                <h2>#{indexEt.ProyectosV}</h2>
+                <p>#{indexEt.P4}</p>
+            </div>
+        </header>
+    </div>
+    
+    <br></br><br></br>
+    
+    <!--PROYECTOS DE VIVIENDA DESTACADOS -->
+    <div class="container-fluid">
+       <header class="c2 row">
+            <div class="c6 col-xs-12 col-md-4">
+                <div class="c5p1"><br></br><h3>#{indexEt.T1}</h3></div>
+                    <div class="c5p2">
+                        <div class="flip-container" ontouchstart="this.classList.toggle('hover');">
+                            <div class="flipper">
+                                <!-- Front -->  
+                                <div class="front">
+                                    <span>
+                                        <p><img src="resources/img/e1.jpg" class="img-fluid" alt="Responsive image" /></p>
+                                        <p> CAPITAL Reyes | #{indexEt.A8} </p>
+                                    </span>   
+                                </div>
+                                <!-- BACK -->  
+                                <div class="back">
+                                    <span>
+                                        <p> #{indexEt.A1} </p> 
+                                        <p> #{indexEt.A2}</p>
+                                        <p> #{indexEt.A3} </p>
+                                        <p> #{indexEt.A4}</p> 
+                                        <p> #{indexEt.A5} <br></br>#{indexEt.A6}</p> 
+                                        <p> #{indexEt.A7} </p><br></br>
+                                        <p> <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d25248.632908849075!2d-74.10416489838947!3d4.698449786642849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sco!4v1561519147042!5m2!1ses!2sco" width="200" height="200" frameborder="0" style="border:0" allowfullscreen="" ></iframe> </p><br></br>
+                                        <h1>#{indexEt.T111}</h1>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+           </div>
+           <div class="c6 col-xs-12 col-md-4">
+                <div class="c5p1"><br></br><h3>#{indexEt.T1}</h3></div>
+                    <div class="c5p2">
+                        <div class="flip-container" ontouchstart="this.classList.toggle('hover');">
+                            <div class="flipper">
+                                <!-- Front -->  
+                                <div class="front">
+                                    <span>
+                                        <p><img src="resources/img/e2.jpg" class="img-fluid" alt="Responsive image" /></p>
+                                    <p> CAPITAL Reyes | #{indexEt.A8}</p>
+                                    </span>   
+                                </div>
+                                <!-- BACK -->  
+                                <div class="back">
+                                    <span>
+                                         <p> #{indexEt.A1} </p> 
+                                         <p> #{indexEt.A2}</p>
+                                         <p> #{indexEt.A3} </p>
+                                         <p> #{indexEt.A4}</p> 
+                                         <p> #{indexEt.A5} <br></br>#{indexEt.A6}</p> 
+                                         <p> #{indexEt.A7} </p><br></br>
+                                         <p> <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d25248.632908849075!2d-74.10416489838947!3d4.698449786642849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sco!4v1561519147042!5m2!1ses!2sco" width="200" height="200" frameborder="0" style="border:0" allowfullscreen="" ></iframe> </p><br></br>
+                                         <h1>#{indexEt.T111}</h1>
+                                    </span>
+                                </div>
+                          </div>
+                        </div>
+                    </div>
+            </div>
+             <div class="c6 col-xs-12 col-md-4">
+                 <div class="c5p1"><br></br><h3>#{indexEt.T1}</h3></div>
+                    <div class="c5p2">
+                        <div class="flip-container" ontouchstart="this.classList.toggle('hover');">
+                            <div class="flipper">
+                                <!-- Front -->  
+                                <div class="front">
+                                    <span>
+                                    <p><img src="resources/img/e3.jpg" class="img-fluid" alt="Responsive image" /></p>
+                                    <p>OIKOS Reyes | #{indexEt.A8}</p>
+                                    </span>   
+                                </div> 
+                                <!-- BACK -->  
+                                <div class="back">
+                                    <span>
+                                        <p> #{indexEt.A1} </p> 
+                                        <p> #{indexEt.A2}</p>
+                                        <p> #{indexEt.A3} </p>
+                                        <p> #{indexEt.A4}</p> 
+                                        <p> #{indexEt.A5} <br></br>#{indexEt.A6}</p> 
+                                        <p> #{indexEt.A7} </p><br></br>
+                                        <p> <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d25248.632908849075!2d-74.10416489838947!3d4.698449786642849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sco!4v1561519147042!5m2!1ses!2sco" width="200" height="200" frameborder="0" style="border:0" allowfullscreen="" ></iframe> </p><br></br>
+                                        <h1>#{indexEt.T111}</h1>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </header>
+    </div>
+    
+    <br></br><br></br>
+    <div class="container-fluid">
+       <header class="c2 row">
+            <div class="c6 col-md-4">
+                <div class="c5p1"><br></br><h3>#{indexEt.T2}</h3></div>
+                <div class="c5p2">
+                    <div class="flip-container" ontouchstart="this.classList.toggle('hover');">
+                        <div class="flipper">
+                            <!-- Front -->  
+                            <div class="front">
+                                <span>
+                                    <p><img src="resources/img/e4.jpg" class="img-responsive"></img></p>
+                                    <p> CAPITAL Reyes Azul | #{indexEt.A8} </p>
+                                </span>   
+                            </div>
+                            <!-- BACK -->  
+                            <div class="back">
+                                <span>
+                                    <p> #{indexEt.A1} </p> 
+                                    <p> #{indexEt.A2}</p>
+                                    <p> #{indexEt.A3} </p>
+                                    <p> #{indexEt.A4}</p> 
+                                    <p> #{indexEt.A5} <br></br>#{indexEt.A6}</p> 
+                                    <p> #{indexEt.A7} </p><br></br>
+                                    <p> <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d25248.632908849075!2d-74.10416489838947!3d4.698449786642849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sco!4v1561519147042!5m2!1ses!2sco" width="200" height="200" frameborder="0" style="border:0" allowfullscreen="" ></iframe> </p><br></br>
+                                    <h1>#{indexEt.T111}</h1>
+                                </span>
+                            </div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+           <div class="c6 col-md-4">
+                <div class="c5p1"><br></br><h3>#{indexEt.T3}</h3></div>
+                    <div class="c5p2">
+                        <div class="flip-container" ontouchstart="this.classList.toggle('hover');">
+                            <div class="flipper">
+                                <!-- Front -->  
+                                <div class="front">
+                                    <span>
+                                        <p><img src="resources/img/e5.jpg" class="img-responsive"></img></p>
+                                    <p> CAPITAL Reyes | #{indexEt.A8}</p>
+                                    </span>   
+                                </div>
+                                <!-- BACK -->  
+                                <div class="back">
+                                    <span>
+                                         <p> #{indexEt.A1} </p> 
+                                         <p> #{indexEt.A2}</p>
+                                         <p> #{indexEt.A3} </p>
+                                         <p> #{indexEt.A4}</p> 
+                                         <p> #{indexEt.A5} <br></br>#{indexEt.A6}</p> 
+                                         <p> #{indexEt.A7} </p><br></br>
+                                         <p> <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d25248.632908849075!2d-74.10416489838947!3d4.698449786642849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sco!4v1561519147042!5m2!1ses!2sco" width="200" height="200" frameborder="0" style="border:0" allowfullscreen="" ></iframe> </p><br></br>
+                                         <h1>#{indexEt.T111}</h1>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+             <div class="c6 col-md-4">
+                 <div class="c5p1"><br></br><h3>#{indexEt.T1}</h3></div>
+                    <div class="c5p2">
+                        <div class="flip-container" ontouchstart="this.classList.toggle('hover');">
+                            <div class="flipper">
+                                <!-- Front -->  
+                                <div class="front">
+                                    <span>
+                                        <p><img src="resources/img/e6.jpg" class="img-responsive"></img></p>
+                                    <p>OIKOS Reyes | #{indexEt.A8}</p>
+                                    </span>   
+                                </div>
+                                <!-- BACK -->  
+                                <div class="back">
+                                    <span>
+                                         <p> #{indexEt.A1} </p> 
+                                         <p> #{indexEt.A2}</p>
+                                         <p> #{indexEt.A3} </p>
+                                         <p> #{indexEt.A4}</p> 
+                                         <p> #{indexEt.A5} <br></br>#{indexEt.A6}</p> 
+                                         <p> #{indexEt.A7} </p><br></br>
+                                         <p> <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d25248.632908849075!2d-74.10416489838947!3d4.698449786642849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sco!4v1561519147042!5m2!1ses!2sco" width="200" height="200" frameborder="0" style="border:0" allowfullscreen="" ></iframe> </p><br></br>
+                                         <h1>#{indexEt.T111}</h1>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </header>
+    </div>
+    
+    <br></br><br></br>
+    
+    <div class="container-fluid">
+       <header class="c2 row">
+            <div class="c6 col-md-4">
+                <div class="c5p1"><br></br><h3>#{indexEt.T4}</h3></div>
+                    <div class="c5p2">
+                        <div class="flip-container" ontouchstart="this.classList.toggle('hover');">
+                            <div class="flipper">
+                                <!-- Front -->  
+                                <div class="front">
+                                    <span>
+                                        <p><img src="resources/img/e7.jpg" class="img-responsive"></img></p>
+                                        <p> CAPITAL Reyes Azul | #{indexEt.A8} </p>
+                                    </span>   
+                                </div>
+                                <!-- BACK -->  
+                                <div class="back">
+                                    <span>
+                                        <p> #{indexEt.A1} </p> 
+                                        <p> #{indexEt.A2}</p>
+                                        <p> #{indexEt.A3} </p>
+                                        <p> #{indexEt.A4}</p> 
+                                        <p> #{indexEt.A5} <br></br>#{indexEt.A6}</p> 
+                                        <p> #{indexEt.A7} </p><br></br>
+                                        <p> <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d25248.632908849075!2d-74.10416489838947!3d4.698449786642849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sco!4v1561519147042!5m2!1ses!2sco" width="200" height="200" frameborder="0" style="border:0" allowfullscreen="" ></iframe> </p><br></br>
+                                        <h1>#{indexEt.T111}</h1>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+            <div class="c6 col-md-4">
+                <div class="c5p1"><br></br><h3>#{indexEt.T3}</h3></div>
+                     <div class="c5p2">
+                         <div class="flip-container" ontouchstart="this.classList.toggle('hover');">
+                             <div class="flipper">
+                                 <!-- Front -->  
+                                 <div class="front">
+                                     <span>
+                                         <p><img src="resources/img/e8.jpg" class="img-responsive"></img></p>
+                                     <p> CAPITAL Reyes | #{indexEt.A8}</p>
+                                     </span>   
+                                 </div>
+                                 <!-- BACK -->  
+                                 <div class="back">
+                                    <span>
+                                        <p> #{indexEt.A1} </p> 
+                                        <p> #{indexEt.A2}</p>
+                                        <p> #{indexEt.A3} </p>
+                                        <p> #{indexEt.A4}</p> 
+                                        <p> #{indexEt.A5} <br></br>#{indexEt.A6}</p> 
+                                        <p> #{indexEt.A7} </p><br></br>
+                                        <p> <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d25248.632908849075!2d-74.10416489838947!3d4.698449786642849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sco!4v1561519147042!5m2!1ses!2sco" width="200" height="200" frameborder="0" style="border:0" allowfullscreen="" ></iframe> </p><br></br>
+                                        <h1>#{indexEt.T111}</h1>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+            <div class="c6 col-md-4">
+                <div class="c5p1"><br></br><h3>#{indexEt.T1}</h3></div>
+                    <div class="c5p2">
+                        <div class="flip-container" ontouchstart="this.classList.toggle('hover');">
+                            <div class="flipper">
+                                <!-- Front -->  
+                                <div class="front">
+                                    <span>
+                                        <p><img src="resources/img/e9.jpg" class="img-responsive"></img></p>
+                                    <p>OIKOS Reyes | #{indexEt.A8}</p>
+                                    </span>   
+                                </div>
+                                <!-- BACK -->  
+                                <div class="back">
+                                    <span>
+                                        <p> #{indexEt.A1} </p> 
+                                         <p> #{indexEt.A2}</p>
+                                         <p> #{indexEt.A3} </p>
+                                         <p> #{indexEt.A4}</p> 
+                                         <p> #{indexEt.A5} <br></br>#{indexEt.A6}</p> 
+                                         <p> #{indexEt.A7} </p><br></br>
+                                         <p> <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d25248.632908849075!2d-74.10416489838947!3d4.698449786642849!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sco!4v1561519147042!5m2!1ses!2sco" width="200" height="200" frameborder="0" style="border:0" allowfullscreen="" ></iframe> </p><br></br>
+                                         <h1>#{indexEt.T111}</h1>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </header>
+    </div>
+            
+    <br></br><br></br>
+
+    <!-- Titulo de centros comerciales -->
+    <div class="container-fluid" id="section-3">
+        <header class="c2 row">
+            <div class="c7 col-xs-12 col-sm-12 col-md-12 col-md-offset-12"><br></br>
+                <h2>#{indexEt.T5}</h2>
+            </div>
+        </header>
+    </div>
+                
+    <!-- PROYECTOS CENTRO COMERCIAL -->  
+    <div class="container">
+        <div class="testimonials" id="section-4">
+            <div class="wrap">
+                <div class="slider single-item">
+                    <div class="c7">
+                        <img src="resources/img/comercio.jpg" class="img-responsive img-thumbnail"></img>
+                    </div>
+                    <div class="c7">
+                        <img src="resources/img/comercio3.jpg" class="img-responsive img-thumbnail"></img>
+                    </div>
+                </div>	 			
+            </div>			      	
+        </div>      
+    </div>    
+
+    <!-- Titulo de centros comerciales -->
+    <div class="container-fluid" id="section-3">
+        <header class="c2 row">
+            <div class="c7 col-xs-12 col-sm-12 col-md-12 col-md-offset-12"><br></br>
+                <h2>#{indexEt.T6}</h2>
+            </div>
+        </header>
+    </div>
+    
+    <div class="container">
+        <div class="testimonials" id="section-4">
+            <div class="wrap">
+                <div class="slider single-item">
+                    <div class="c7">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.388039874767!2d-74.05610568573687!3d4.702464342952847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9ac7ec73cd09%3A0x9dcf706e5ec3be12!2sConstructora%20Capital!5e0!3m2!1ses!2sco!4v1567930141924!5m2!1ses!2sco" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen=""></iframe>
+                    </div>
+                </div>	 			
+            </div>			      	
+        </div>      
+    </div>
+    
+    
+    <!-- Titulo de contáctenos -->
+    <div class="container-fluid" id="section-3">
+        <header class="c2 row">
+            <div class="c7 col-xs-12 col-sm-12 col-md-12 col-md-offset-12"><br></br>
+                <h2>#{indexEt.T10}</h2>
+                <h2 style="color: white">#{indexEt.T101}</h2>
+            </div>
+        </header>
+    </div>
+    
+    <!--Esto lo hizo usted, no se como se llama :v -->
+    <div class="testimonials" id="section-4">
+        <div class="wrap">
+            <div class="slider single-item">
+                <div>
+                    <p>#{indexEt.T7}</p>
+                    <h3>#{indexEt.T71}</h3>
+                </div>
+                <div>
+                    <p>#{indexEt.T8}</p>
+                    <h3>#{indexEt.T81}</h3>
+                </div>
+                <div>
+                    <p>#{indexEt.T11}</p>
+                    <h3>#{indexEt.T111}</h3>
+                </div>
+                <div>
+                    <p>#{indexEt.T12}</p>
+                    <h3>#{indexEt.T121}</h3>
+                </div>
+                <div>
+                    <p>#{indexEt.T13}</p>
+                    <h3>#{indexEt.T131}</h3>
+                </div>
+            </div>	 			
+        </div>			      	
+    </div>
+
+    <!-- Esta caja es la barra de redes sociales -->
+    <div class="caja1">
+        <a href="https://www.facebook.com/ConstructoraCapital/" class="icon icon-facebook2" target="_blank" title="Constructora Capital"></a>
+        <a href="https://www.youtube.com/user/constructoracapital" class="icon icon-youtube" target="_blank" title="Constructora Capital Bogota"></a>
+    </div>
+        
+    <!-- Pie de pagina -->
+    <div class="cf">
+        <p> Constructora CAPITAL &copy; 2019</p>
+    </div>
+    
+</h:body>
+</html>

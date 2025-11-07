@@ -1,0 +1,114 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: url(imagen.jpg);
+    background-size: cover;
+    background-attachment: fixed;
+    background: rgba(0,0,0,0.9);
+}
+* {
+    box-sizing: border-box;
+}
+.contenedor{
+    width: 100%;
+    padding: 5px;
+}
+.c2{
+    margin: auto;
+    color: black;
+    text-align: center;
+}
+p{
+    color: black;
+}
+.c5{
+    color: white;
+}
+.c5:hover{
+    color:yellow;
+}
+.c6{
+    color: white;
+}
+.c6:hover{
+    color:yellow;
+}
+.formulario{
+    margin-top: 150px;
+    border: 0px solid #FFC900;
+    margin-top: 30px;
+}
+
+.formulario h1{
+    text-align: center;
+    color: black;
+    font-size: 30px;
+}
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="password"]{
+    height: auto;
+    font-size: 15px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+}
+.input-contenedor{
+    float: left;
+    width: 99%;
+    margin: 3px ;
+    margin-bottom: 5px;
+    border: 0px solid #aaa;
+    bottom: 200px;
+}
+.icon{
+    margin: 9px;
+    margin-right: -4.9px;
+    text-align: center;
+    color: black;
+}
+.button{
+    border: none;
+    width: auto;
+    color: white;
+    font-size: 20px;
+    background:  #1a2537;
+    padding: 5px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 20px;
+}
+.button:hover{
+    background: cadetblue;
+}
+p{
+    text-align: center;
+}
+.link{
+    text-decoration: none;
+    color: #1a2537;
+    font-weight: 600;
+}
+.link:hover{
+     color: cadetblue;
+}
+.c1{
+    text-align: center;
+}
+@media(min-width:768px)
+{
+    .c3{
+        margin: auto;
+        width: 600px;
+        margin-top: 90px;
+        background: -webkit-linear-gradient(#ffd700, #6a6666);
+    }
+}
+
+.c3{
+    background: -webkit-linear-gradient(#ffd700, #6a6666);
+}

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7356a682-8c9c-438b-8646-81cb7d7a5154">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT
+     segurosocial.`Seguro`,
+     count(Seguro_Social_Id_FK) AS TOTAL
+FROM
+     `ficha_trabajador` ficha_trabajador,
+     `segurosocial` segurosocial
+WHERE
+     Seguro_Social_Id_FK = Id_Seguro_Social
+GROUP BY
+     Seguro]]>
+	</queryString>
+	<field name="Seguro" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="TOTAL" class="java.lang.Long"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="175" splitType="Stretch">
+			<staticText>
+				<reportElement x="226" y="26" width="100" height="43" uuid="1aaf2d7e-d5b5-4850-a147-0f64ddd539f5"/>
+				<textElement>
+					<font fontName="Candara" size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[WORK IT SAFE]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="457" y="15" width="100" height="43" uuid="50beb87d-55f7-45a8-95ac-e83d75c3c2b8"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="-21" y="155" width="595" height="1" forecolor="#FFCC00" backcolor="#FFCC00" uuid="8ccbdca5-e1d9-4e90-a502-454ef301a760"/>
+				<graphicElement>
+					<pen lineWidth="5.0"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="62" y="60" width="465" height="60" uuid="ab7a2af0-11d3-4ba5-b4f1-052c6b3c658f"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Candara" size="28" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SEGURO SOCIAL AL DIA Y EN MORA]]></text>
+			</staticText>
+			<image>
+				<reportElement x="16" y="15" width="95" height="68" uuid="bcc53f14-7d25-4cee-82be-d8a6e4ad3045"/>
+				<imageExpression><![CDATA["C:\\Users\\Jurggen Acevedo\\Documents\\NetBeansProjects\\WIS\\web\\resources\\img\\logo.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<summary>
+		<band height="297" splitType="Stretch">
+			<bar3DChart>
+				<chart>
+					<reportElement x="26" y="84" width="512" height="175" uuid="85bad301-4acc-4b78-b5e4-fc3f1bb1da07"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<categoryDataset>
+					<categorySeries>
+						<seriesExpression><![CDATA[$F{Seguro}]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{Seguro}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{TOTAL}]]></valueExpression>
+					</categorySeries>
+				</categoryDataset>
+				<bar3DPlot>
+					<plot/>
+					<itemLabel/>
+					<categoryAxisFormat>
+						<axisFormat/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat/>
+					</valueAxisFormat>
+				</bar3DPlot>
+			</bar3DChart>
+		</band>
+	</summary>
+</jasperReport>

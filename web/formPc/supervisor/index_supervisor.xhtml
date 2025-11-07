@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"      
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+<h:head>
+    <meta charset="UTF-8" />
+    <title>WORK IT SAFE</title> 
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0" />
+    <!-- Estilos -->
+    <link rel="shortcut icon" href="../../resources/img/logo.png"></link>
+    <link href="../../resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.index_usuarios/estilos-supervisor.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_tra/all.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/webfonts" rel="stylesheet" />
+    <link href="../../resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.tablas/estilos.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_sup/estilos-s-12.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_sup/estilos-s-2.css" rel="stylesheet" type="text/css"/>
+    <!-- Scripts -->
+    <script src="../../resources/js/jquery-3.4.1.slim.min.js" type="text/javascript"></script>
+    <script src="../../resources/js/popper.min.js" type="text/javascript"></script>
+    <script src="../../resources/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="../../resources/js/buscador.js" type="text/javascript"></script>
+    <script src="../../resources/js/buscador_1.js" type="text/javascript"></script>
+    <script src="../../resources/js/tabla.js" type="text/javascript"></script>
+    <script src="../../resources/js/dosventanas.js" type="text/javascript"></script>
+    <script>
+        $('.input-number').on('input', function () { 
+    this.value = this.value.replace(/[^0-9]/g,'');
+    });
+    </script>
+    <!-- Validar Sesión -->
+    <f:event type="preRenderView" listener="#{loginControler.vericarSesion()}" />
+</h:head>
+<h:body>
+    <!-- Navegador -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand btn btn-light" href="index_supervisor.xhtml"> #{indexEt.Volver} </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item dropdown ">
+                        <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user icon"></i>
+                        </a>
+                        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+                            <h:form>
+                                <h:commandLink class="dropdown-item" action="#{loginControler.logout()}" value="#{indexIx.Cerrar}"></h:commandLink>
+                            </h:form> 
+                        </div>
+                    </li>
+                </ul>
+            </div> 
+    </nav>
+    <div id="titulo">
+        <p id="subheader">Supervisor</p>
+    </div>	
+    <br /><br /><br />
+    <div id="container">
+        
+        <a type="button" class="button1" data-toggle="modal" data-target="#gusuarios">
+            <img class="icon" src="../../resources/img/supervisor/icon2.png"></img>
+            <p class="texto">#{indexIx.GestionU}</p>
+        </a>  
+            <!-- Modal -->
+            <div class="modal fade" id="gusuarios" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.F4}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="lateral animated fadeInDown" >
+                                <div class="formulario">
+                                    <div class="container table-responsive">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <form class="form-inline my-2 my-lg-0 ">
+                                                    <i class="fas fa-search icon" for="direccion" style="margin: 0px 10px 0px 0px"> </i>
+                                                    <input class="form-control" type="search" placeholder="#{pagesIng.buscar2}" aria-label="Search" id="search1" style="width: 200px ; margin: 0px 0px 0px 0px;" />
+                                                </form>
+                                                <br />
+                                                <h:dataTable id="tblData1" value="#{usuarioControler.listarUsuarios(user)}" var="usuario" styleClass="table table-hover  table-condensed table-bordered ">
+                                                    <h:column class="thead-dark">
+                                                        <f:facet name="header">#{pagesIng.E8}</f:facet>
+                                                        <h:outputText value="#{usuario.correo}"></h:outputText>
+                                                    </h:column>    
+                                                    <h:column class="thead-dark">
+                                                        <f:facet name="header">#{pagesIng.F5}</f:facet>
+                                                        <h:outputText value="#{usuario.idrolFK.roles}"></h:outputText>
+                                                    </h:column> 
+                                                    <h:column>
+                                                        <f:facet name="header">#{pagesIng.Eliminar}</f:facet>
+                                                        <h:form>
+                                                            <h:commandLink class="btn btn-danger" actionListener="#{usuarioControler.removerUsuario(usuario)}">
+                                                                    <i class="fas fa-window-close"></i>
+                                                                </h:commandLink>
+                                                        </h:form>
+                                                    </h:column>
+                                                    <h:column>   
+                                                        <f:facet name="header">#{pagesIng.E7} xD</f:facet>
+                                                        <h:form>
+                                                            <h:commandLink class="btn btn-warning" action="#{usuarioControler.consultarUsuario(usuario)}">
+                                                                <i class="fas fa-edit" />
+                                                            </h:commandLink>
+                                                        </h:form>                 
+                                                    </h:column>
+                                                </h:dataTable>
+                                            </div>      
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>    
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-info"  onclick="exportTableToExcel('tblData1')">#{pagesIng.Exportar}</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+        <a type="button" class="button2" data-toggle="modal" data-target="#rficha">
+            <img class="icon" src="../../resources/img/supervisor/icon1.png"></img>
+            <p class="texto"> #{indexIx.RegistrarF}</p>
+        </a>         
+            <!-- Modal -->
+            <div class="modal fade" id="rficha" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-xl" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">#{indexIx.RegistrarF}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <h:form class="animated fadeInDown">
+                                <div class="input-contenedor2 animated fadeInDown">
+                                    <h:outputLabel class="fas fa-user icon" for="nombre" value=" #{pagesIng.C8}"></h:outputLabel>
+                                    <h:inputText class="form-control" id="nombre" value="#{fichaControler.ftrabajador.nombres}" required="true" />
+                                    <h:message for="nombre" errorClass="text-danger"/>
+                                </div>
+                                <div class="input-contenedor2 animated fadeInDown">
+                                    <h:outputLabel class="fas fa-user icon" for="apellidos" value=" #{pagesIng.C9}"></h:outputLabel>
+                                    <h:inputText class="form-control" id="apellidos" value="#{fichaControler.ftrabajador.apellidos}" required="true" />
+                                    <h:message for="apellidos" errorClass="text-danger"/>
+                                </div>
+                                <div class="input-contenedor2 animated  fadeInDown">
+                                    <h:outputLabel class="fas fa-id-card icon" for="documento" value=" #{pagesIng.D1}"></h:outputLabel>
+                                    <h:inputText a:type="number" a:min="0" class="form-control input-number" id="documento" value="#{fichaControler.ftrabajador.documento}" required="true" />
+                                    <h:message for="documento" errorClass="text-danger"/>
+                                </div> 
+                                <div class="input-contenedor2 animated fadeInDown">
+                                    <h:outputLabel class="fas fa-mobile icon" for="celular" value=" #{pagesIng.D2}"></h:outputLabel>
+                                    <h:inputText class="form-control" id="celular" value="#{fichaControler.ftrabajador.celular}" required="true" />
+                                    <h:message for="celular" errorClass="text-danger"/>
+                                </div>
+                                <div class="input-contenedor2 animated  fadeInDown">
+                                    <h:outputLabel class="fas fa-phone icon" for="telefono" value=" #{pagesIng.D3}"></h:outputLabel>
+                                    <h:inputText class="form-control" id="telefono" value="#{fichaControler.ftrabajador.telefono}" required="true" />
+                                    <h:message for="telefono" errorClass="text-danger"/>
+                                </div>
+                                <div class="input-contenedor2 animated fadeInDown">
+                                    <h:outputLabel class="fas fa-search-location icon" for="direccion" value=" #{pagesIng.D4}"></h:outputLabel>
+                                    <h:inputText class="form-control" id="direccion" value="#{fichaControler.ftrabajador.direccion}" required="true" />
+                                    <h:message for="direccion" errorClass="text-danger"/>
+                                </div>
+                                <div class="input-contenedor2 animated fadeInDown">
+                                    <h:outputLabel class="fas fa-search-location icon" for="barrio" value=" #{pagesIng.D5}"></h:outputLabel>
+                                    <h:inputText class="form-control" id="barrio" value="#{fichaControler.ftrabajador.barrio}" required="true" />
+                                    <h:message for="barrio" errorClass="text-danger"/>
+                                </div>
+                                <div class="input-contenedor2 animated fadeInDown">
+                                    <h:outputLabel class="fas fa-restroom icon" for="estadocivil" value=" #{pagesIng.D7}"></h:outputLabel>
+                                    <h:selectOneMenu  class="form-control" id="estadocivil" value="#{fichaControler.estado.idEstadoCivil}">
+                                        <f:selectItems value="#{fichaControler.listaestado}"
+                                                           var="tiposEs" 
+                                                           itemValue="#{tiposEs.idEstadoCivil}"
+                                                           itemLabel="#{tiposEs.estadoCivil}"/>
+                                    </h:selectOneMenu>
+                                </div>
+                                <div class="input-contenedor2 animated  fadeInDown">
+                                    <h:outputLabel class="fas fa-calendar-alt icon" for="fechadenacimiento" value=" #{pagesIng.D6}"></h:outputLabel>
+                                    <h:inputText a:type="date" class="form-control" id="fechadenacimiento" value="#{fichaControler.ftrabajador.fechadeNacimiento}" required="true">
+                                        <f:convertDateTime pattern="yyyy-mm-dd" ></f:convertDateTime>
+                                    </h:inputText>
+                                    <h:message for="fechadenacimiento" errorClass="text-danger"/>
+                                </div>
+                                <div class="input-contenedor2 animated  fadeInDown">
+                                    <h:outputLabel class="fas fa-globe-americas icon" value=" #{pagesIng.D8}"></h:outputLabel>
+                                    <h:selectOneMenu  class="form-control"  value="#{fichaControler.sucursal.idSucursales }">
+                                        <f:selectItems value="#{fichaControler.listasucursal}"
+                                                           var="tipos" 
+                                                           itemValue="#{tipos.idSucursales}"
+                                                           itemLabel="#{tipos.cuidad}"/>
+                                    </h:selectOneMenu>
+                                </div>
+                                <div class="input-contenedor2 animated fadeInDown">
+                                    <h:outputLabel class="fas fa-tint icon" for="rh" value=" #{pagesIng.D9}"></h:outputLabel>
+                                    <h:selectOneMenu  class="form-control" id="rh" value="#{fichaControler.gsanguineos.idGruposSanguineos}">
+                                        <f:selectItems value="#{fichaControler.listagrupos}"
+                                                           var="tipt" 
+                                                           itemValue="#{tipt.idGruposSanguineos}"
+                                                           itemLabel="#{tipt.grupoSanguineo}"/>
+                                    </h:selectOneMenu>
+                                </div>
+                                <div class="input-contenedor2 animated  fadeInDown">
+                                    <h:outputLabel class="fas fa-user-shield icon" for="segurosocial" value=" #{pagesIng.E1}"></h:outputLabel>
+                                    <h:selectOneMenu  class="form-control" id="segurosocial" value="#{fichaControler.seguro.idSeguroSocial}">
+                                        <f:selectItems value="#{fichaControler.listaseguro}"
+                                                           var="tipoSe" 
+                                                           itemValue="#{tipoSe.idSeguroSocial}"
+                                                           itemLabel="#{tipoSe.seguro}"/>
+                                    </h:selectOneMenu>
+                                </div>
+                                <div class="input-contenedor2 animated fadeInDown">
+                                    <h:outputLabel class="fas fa-hard-hat icon" for="cursosdealturas" value=" #{pagesIng.E2}"></h:outputLabel>
+                                    <h:selectOneMenu  class="form-control" id="cursosdealturas" value="#{fichaControler.cursos.idCursosAlturas}">
+                                        <f:selectItems value="#{fichaControler.listacursos}"
+                                                           var="tipoC" 
+                                                           itemValue="#{tipoC.idCursosAlturas}"
+                                                           itemLabel="#{tipoC.cursosDeAltura}"/>
+                                    </h:selectOneMenu>
+                                </div>
+                                <div class="input-contenedor2 animated fadeInDown">
+                                    <h:outputLabel class="fas fa-hospital-alt icon" value=" #{pagesIng.E3}"></h:outputLabel>
+                                    <h:selectOneMenu  class="form-control"  value="#{fichaControler.eps.idEPS}">
+                                        <f:selectItems value="#{fichaControler.listaEps}"
+                                                           var="tipo" 
+                                                           itemValue="#{tipo.idEPS}"
+                                                           itemLabel="#{tipo.eps}"/>
+                                    </h:selectOneMenu>
+                                </div> 
+                                <div class="input-contenedor2 animated  fadeInDown">
+                                    <h:outputLabel class="fas fa-user-shield icon" value=" #{pagesIng.E4}"></h:outputLabel>
+                                    <h:selectOneMenu  class="form-control" value="#{fichaControler.arl.idARL}">
+                                        <f:selectItems value="#{fichaControler.listaArl}"
+                                                           var="tip" 
+                                                           itemValue="#{tip.idARL}"
+                                                           itemLabel="#{tip.arl}"/>
+                                    </h:selectOneMenu>
+                                </div>
+                                <div class="input-contenedor2 animated fadeInDown">
+                                    <h:outputLabel class="fas fa-hospital-alt icon" value=" #{pagesIng.E5}"></h:outputLabel>
+                                    <h:selectOneMenu  class="form-control" value="#{fichaControler.fpension.idFondodePesion}">
+                                        <f:selectItems value="#{fichaControler.listaFondo}"
+                                                           var="ti" 
+                                                           itemValue="#{ti.idFondodePesion}"
+                                                           itemLabel="#{ti.fondodePension}"/>
+                                    </h:selectOneMenu>
+                                </div> 
+                                <div class="input-contenedor2 animated  fadeInDown">
+                                    <h:outputLabel class="fas fa-user icon" value=" #{pagesIng.E6}"></h:outputLabel>
+                                    <h:selectOneMenu  class="form-control" value="#{fichaControler.usuario.idUsuarios}">
+                                        <f:selectItems value="#{fichaControler.listaUsuarios}"
+                                                           var="tipU" 
+                                                           itemValue="#{tipU.idUsuarios}"
+                                                           itemLabel="#{tipU.correo}"/>
+                                    </h:selectOneMenu>
+                                </div>
+                                <p>
+                                    <h:form>
+                                        <h:commandButton class="button5" actionListener="#{fichaControler.registrarFicha()}" id="btnLimpiar" value="Registrar"></h:commandButton>
+                                    </h:form>
+                                </p>
+                            </h:form>
+                        </div> 
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        <a class="button3" data-toggle="modal" data-target="#cficha">
+            <img class="icon" src="../../resources/img/supervisor/icon3.png"></img>
+            <p class="texto">#{indexIx.ConsultarF}</p>
+        </a>
+            <!-- Modal -->
+            <div class="modal fade" id="cficha" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-xl" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.B7}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="lateral animated fadeInDown" >
+                                <div class="formulario">
+                                    <div class="container table-responsive">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <form class="form-inline my-2 my-lg-0 ">
+                                                    <i class="fas fa-search icon" for="direccion"></i>
+                                                    <input class="form-control mr-sm-2" type="search" placeholder="#{pagesIng.buscar2}" aria-label="Search" id="search" style="width: 200px ; margin: 0px 0px 0px 15px;" />
+                                                </form>
+                                                <br />
+                                                <h:dataTable id="tblData" value="#{fichaControler.listarFicha(ft)}" var="ftrabajador"  styleClass="table table-hover  table-condensed table-bordered">
+                                                    <h:column class="thead-dark column">
+                                                        <f:facet name="header">#{pagesIng.C8}</f:facet>     
+                                                        <h:outputText value="#{ftrabajador.nombres}"></h:outputText>
+                                                    </h:column>    
+                                                    <h:column class="thead-dark">
+                                                        <f:facet name="header">#{pagesIng.C9}</f:facet>
+                                                        <h:outputText value="#{ftrabajador.apellidos}"></h:outputText>
+                                                    </h:column> 
+                                                    <h:column class="thead-dark">
+                                                        <f:facet name="header">#{pagesIng.D1}</f:facet>
+                                                        <h:outputText value="#{ftrabajador.documento}"></h:outputText>
+                                                    </h:column>  
+                                                    <h:column class="thead-dark">
+                                                        <f:facet name="header">#{pagesIng.D2}</f:facet>
+                                                        <h:outputText value="#{ftrabajador.cursoAlturaIdFK.cursosDeAltura}"></h:outputText>
+                                                    </h:column>  
+                                                    <h:column class="thead-dark">
+                                                        <f:facet name="header">#{pagesIng.D3}</f:facet>
+                                                        <h:outputText value="#{ftrabajador.seguroSocialIdFK.seguro}"></h:outputText>
+                                                    </h:column> 
+                                                    <h:column>   
+                                                        <f:facet name="header">Ver mas</f:facet>
+                                                        <h:form>
+                                                            <h:commandLink class="btn btn-warning" action="#{fichaControler.consultarUsuario2(ftrabajador)}" >
+                                                                <i class="fas fa-external-link-alt" ></i>
+                                                            </h:commandLink>
+                                                        </h:form>                 
+                                                    </h:column>
+                                                    <h:column>   
+                                                        <f:facet name="header">#{pagesIng.Actualizar}</f:facet>
+                                                        <h:form>
+                                                            <h:commandLink class="btn btn-info" action="#{fichaControler.consultarUsuario(ftrabajador)}" >
+                                                                <i class="fas fa-edit" ></i>
+                                                            </h:commandLink>
+                                                        </h:form>                 
+                                                    </h:column>
+                                                    <h:column>
+                                                        <f:facet name="header">#{pagesIng.Eliminar}</f:facet>
+                                                        <h:form>
+                                                            <h:commandLink class="btn btn-danger" actionListener="#{fichaControler.removerFtrabajador(ftrabajador)}">
+                                                                    <i class="fas fa-window-close"></i>
+                                                                </h:commandLink>
+                                                        </h:form>
+                                                    </h:column>
+                                                </h:dataTable>
+                                            </div>      
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>   
+                        </div>                    
+
+                        <div class="modal-footer">
+                            <h:form>
+                                <a class="btn btn-primary" style="color: white" data-toggle="modal" data-target="#rficha"> #{pagesIng.Agreagar}
+                                    <i class="fas fa-plus" ></i>
+                                </a>
+                                <button class="btn btn-info"  onclick="exportTableToExcel('tblData')">#{pagesIng.Exportar}</button>
+                            </h:form> 
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        <a class="button2" data-toggle="modal" data-target="#cor">
+            <img class="icon" src="../../resources/img/supervisor/icon6.png"></img>
+            <p class="texto">#{indexIx.Correo}</p>
+        </a>
+            <!-- Modal -->
+            <div class="modal fade" id="cor" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-sm" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.F3}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <h:form class="formulario2 animated fadeInDown"><br></br>
+                                <div class="contenedor" >
+                                    <div style="text-align: left" class="input-contenedor animated fadeInDown">
+                                        <h:outputLabel class="fas fa-edit icon"  for="asunto" value=" #{pagesIng.C3}"> </h:outputLabel>  
+                                        <h:inputText  id="asunto" value="#{controladorMail.asunto}"  class="form-control" tabindex="1"></h:inputText>
+                                    </div>
+                                    <div style="text-align: left" class="input-contenedor animated fadeInDown">
+                                        <h:outputLabel class="fas fa-user-edit icon" for="mensaje" value=" #{pagesIng.C4}"></h:outputLabel>
+                                        <h:inputTextarea  id="mensaje" value="#{controladorMail.mensaje}" class="form-control" tabindex="1"></h:inputTextarea>
+                                    </div>
+                                    <div style="text-align: left" class="input-contenedor animated fadeInDown">
+                                        <h:outputLabel class="fas fa-user icon" for="destinatario" value=" #{pagesIng.C5}"></h:outputLabel>
+                                        <h:inputText  id="destinatario" value="#{controladorMail.destinatario}" class="form-control" tabindex="1"></h:inputText>
+                                    </div><br />
+                                    <h:commandButton class="button5" action="#{controladorMail.enviarCorreo()}" value="#{pagesIng.C6}"></h:commandButton>
+                                </div>
+                            </h:form> 
+                        </div>
+                        <div class="modal-footer">
+                                <a class="btn btn-primary" style="color: white" data-toggle="modal" data-target="#cormasivos"> Correo Masivos
+                                    <i class="fas fa-mail-bulk"></i>
+                                </a>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal -->
+            <div class="modal fade" id="cormasivos" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">Correo Masivos</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <h:form class="formulario2 animated fadeInDown"><br></br>
+                                <div class="contenedor" >
+                                    <div style="text-align: left" class="input-contenedor animated fadeInDown">
+                                        <h:outputLabel class="fas fa-edit icon"  for="asunto" value=" #{pagesIng.C3}"> </h:outputLabel>  
+                                        <h:inputText  id="asunto" value="#{cambioContraseña.correo.asunto}"  class="form-control" tabindex="1"></h:inputText>
+                                    </div>
+                                    <div style="text-align: left" class="input-contenedor animated fadeInDown">
+                                        <h:outputLabel class="fas fa-user-edit icon" for="mensaje" value=" #{pagesIng.C4}"></h:outputLabel>
+                                        <h:inputTextarea  id="mensaje" value="#{cambioContraseña.correo.mensaje}" class="form-control" tabindex="1"></h:inputTextarea>
+                                    </div>
+                                    <h:commandButton class="button5" action="#{cambioContraseña.enviarCorreoT()}" value="#{pagesIng.C6}"></h:commandButton>
+                                </div>
+                            </h:form>  
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>                
+            
+        <a class="button1" data-toggle="modal" data-target="#repor" >
+            <img class="icon" src="../../resources/img/supervisor/icon4.png"></img>
+            <p class="texto">Reportes</p>
+        </a>
+            <!-- Modal -->
+            <div class="modal fade" id="repor" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">REPORTES</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                         <title>Generar Reportes</title>
+                            <div class="container">
+                            <h:form class="animated fadeInLeft">
+
+                                <h1>Inventario</h1>
+                                <center> 
+                                <h:commandButton  actionListener="#{inventarioRControler.generarPDF(actionEvent)}"  value="Generar Reporte" style="border-color:#ffcc00; border-radius:30px; bottom: auto;   "/>
+                                </center>
+                            </h:form>
+                                <br></br>
+                                <br></br>
+                             <h:form class="animated fadeInLeft">
+
+                                 <h1>Requisitos Previos</h1>
+                                <center>
+                                 <h:commandButton  actionListener="#{seguroRControler.generarPDF(actionEvent)}" value="Generar Reporte" style="border-color:#ffcc00; border-radius:30px"/>
+                                </center>
+                                </h:form>
+                                <br></br>
+                               <br></br>
+                               <br></br>
+                            <h:form>
+
+                                <h1>ARL</h1>
+                                <br/>
+                                <div class="col-md-12">
+                                    <img src="../../resources/img/ARL.PNG" class="img-responsive img-thumbnail" style="display: block; margin: auto"></img>
+                                </div>
+                                <br/>
+                                <center>
+                                    <h:commandButton actionListener="#{GraficoArlController.generarPDF(actionEvent)}"  value="Gerenar Reporte Grafico" style="border-color:#ffcc00; border-radius:30px"/>                    
+                                </center>
+                                </h:form>
+                                <br></br>
+                                <br></br>
+                                <br></br>
+                                <br></br>
+                            <h:form>
+
+                                <h1>EPS</h1>
+                                <br/>
+                                <div class="col-md-12">
+                                    <img src="../../resources/img/EPS.PNG" class="img-responsive img-thumbnail" style="display: block; margin: auto"></img>
+                                </div>
+                                <br/>
+                                <center>
+                                <h:commandButton actionListener="#{GraficoEpsController.generarPDF(actionEvent)}"  value="Generar Reporte Grafico" style="border-color:#ffcc00; border-radius:30px"/>   
+                                </center>
+                            </h:form>
+                                <br></br>
+                                <br></br>
+                                <br></br>
+                                <br></br>
+
+                           <h:form>
+
+                               <h1>Curso de Alturas</h1>
+                               <br/>
+                               <div class="col-md-12">
+                                   <img src="../../resources/img/Curso.PNG" class="img-responsive img-thumbnail" style= " display: block; margin: auto"/>
+                                </div>
+                               <br/>
+                               <center>
+                               <h:commandButton actionListener="#{GraficoCursoAlturasController.generarPDF(actionEvent)}"  value="Generar Reporte Grafico" style="border-color:#ffcc00; border-radius:30px"/>    
+                               </center>
+                            </h:form>
+                                <br></br>
+                                <br></br>
+                                <br></br>
+                                <br></br>
+                            <h:form>
+
+                                 <h1>Seguro Social</h1>
+                                 <br/>
+                                   <div class="col-md-12">
+                                    <img src="../../resources/img/SeguroS.PNG" class="img-responsive img-thumbnail" style="display: block; margin: auto"></img>
+                                </div>
+                                 <br/>
+                                <center>
+                                <h:commandButton actionListener="#{GraficoSeguroController.generarPDF(actionEvent)}"  value="Generar Reporte Grafico" style="border-color:#ffcc00; border-radius:30px"/>                    
+                                </center>
+                                </h:form>
+                                <br/>
+                                <br/>
+                                <br></br>
+                                <br></br>
+                            </div>          
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div style="font-size: 20px">
+        <h:messages globalOnly="true" showDetail="true" errorClass="text-danger" infoClass="text-success"/>
+    </div>
+</h:body>
+</html>

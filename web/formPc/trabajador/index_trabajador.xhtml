@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+<h:head>
+    <meta charset="UTF-8" />
+    <title>WORK IT SAFE</title> 
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0" />
+    <!-- Estilos -->
+    <link rel="shortcut icon" href="../../resources/img/logo.png"></link>
+    <link href="../../resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.index_principal/estilos-trabajador.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_tra/estilos-t-1.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.index_usuarios/botones.css" rel="stylesheet" type="text/css"/>
+    <!-- Scripts -->
+    <script src="../../resources/js/jquery-3.4.1.slim.min.js" type="text/javascript"></script>
+    <script src="../../resources/js/popper.min.js" type="text/javascript"></script>
+    <script src="../../resources/js/bootstrap.min.js" type="text/javascript"></script>
+    <!-- Validar Sesión -->
+    <f:event type="preRenderView" listener="#{loginControler.vericarSesion()}" />
+</h:head>
+<h:body>
+    <!-- Navegador -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a href="index_trabajador.xhtml" class="navbar-brand btn btn-light">#{indexEt.Volver}</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item dropdown ">
+                        <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                           <i class="fas fa-user icon"></i>
+                        </a>
+                        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+                            <h:form>
+                                <h:commandLink class="dropdown-item" action="#{loginControler.logout()}" value="#{indexIx.Cerrar}"></h:commandLink>
+                            </h:form> 
+                        </div>
+                    </li>
+                </ul>
+            </div> 
+    </nav>
+    <div id="titulo">
+        <p id="subheader">Trabajador #{user.getCorreo()}</p>
+    </div>	
+    <div id="cont">
+    <!-- Botones Hover -->
+    <div id="cont">
+        <a class="button2" data-toggle="modal" data-target="#mifichat">
+            <img class="icon" src="../../resources/img/trabajador/tra4.jpg"></img>
+            <p class="texto">#{indexIx.Fichas}</p>
+        </a>
+            <!-- Modal -->
+            <div class="modal fade" id="mifichat" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-xl" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.C71}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="container-fluid tablast"><br />
+                                <h:dataTable style="text-align: center; font-size: 15px" class="table table-responsive-sm" var="listaR"
+                                             value="#{fichaControler.listarFTrabajador(user.getIdUsuarios())}">
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.C8}</f:facet>
+                                        <h:outputText value="#{listaR.nombres}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.C9}</f:facet>
+                                        <h:outputText value="#{listaR.apellidos}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.D1}</f:facet>
+                                        <h:outputText value="#{listaR.documento}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.D2}</f:facet>
+                                        <h:outputText value="#{listaR.celular}"/>
+                                    </h:column>
+                                </h:dataTable>   
+                                <h:dataTable style="text-align: center; font-size: 15px" class="table table-responsive-sm" var="listaR"
+                                             value="#{fichaControler.listarFTrabajador(user.getIdUsuarios())}">
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.D3}</f:facet>
+                                        <h:outputText value="#{listaR.telefono}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.D4}</f:facet>
+                                        <h:outputText value="#{listaR.direccion}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.D5}</f:facet>
+                                        <h:outputText value="#{listaR.barrio}"/>
+                                    </h:column>                 
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.D6}</f:facet>
+                                        <h:outputText value="#{listaR.fechadeNacimiento}">
+                                            <f:convertDateTime dateStyle="full" type="date" pattern="yyyy-MM-dd"></f:convertDateTime>
+                                        </h:outputText>
+                                    </h:column>
+                                </h:dataTable>
+                                <h:dataTable style="text-align: center; font-size: 15px" class="table table-responsive-sm" var="listaR"
+                                             value="#{fichaControler.listarFTrabajador(user.getIdUsuarios())}">
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.D7}</f:facet>
+                                        <h:outputText value="#{listaR.estadoCivilIdFK.estadoCivil}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.D8}</f:facet>
+                                        <h:outputText value="#{listaR.sucursalesIdFK.cuidad}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.D9}</f:facet>
+                                        <h:outputText value="#{listaR.grupoSanguineoIdFK.grupoSanguineo}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.E1}</f:facet>
+                                        <h:outputText value="#{listaR.seguroSocialIdFK.seguro}"/>
+                                    </h:column>
+                                </h:dataTable> 
+                                <h:dataTable style="text-align: center; font-size: 15px" class="table table-responsive-sm" var="listaR"
+                                             value="#{fichaControler.listarFTrabajador(user.getIdUsuarios())}">
+                                        <h:column>
+                                            <f:facet name="header">#{pagesIng.E2}</f:facet>
+                                            <h:outputText value="#{listaR.cursoAlturaIdFK.cursosDeAltura}"/>
+                                        </h:column>
+                                        <h:column>
+                                            <f:facet name="header">#{pagesIng.E3}</f:facet>
+                                            <h:outputText value="#{listaR.EPSIdFK.eps}"/>
+                                        </h:column>
+                                        <h:column>
+                                            <f:facet name="header">#{pagesIng.E4}</f:facet>
+                                            <h:outputText value="#{listaR.ARLIdFK.arl}"/>
+                                        </h:column>
+                                        <h:column>
+                                            <f:facet name="header">#{pagesIng.E5}</f:facet>
+                                            <h:outputText value="#{listaR.fondodePensionIdFK.fondodePension}"/>
+                                        </h:column>
+                                        <h:column>
+                                            <f:facet name="header">#{pagesIng.E6}</f:facet>
+                                            <h:outputText value="#{listaR.usuariosIdFK.correo}"/>
+                                        </h:column>
+                                </h:dataTable>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        <a  class="button3" data-toggle="modal" data-target="#mifichaO">
+            <img class="icon" src="../../resources/img/trabajador/tra1.jpg"></img>
+            <p class="texto">#{indexIx.Obras}</p>
+        </a>
+            <!-- Modal -->
+            <div class="modal fade" id="mifichaO" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">#{indexIx.Obras}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="container-fluid tablast"><br />
+                                <h:dataTable style="text-align: center; font-size: 15px" class="table table-responsive-sm" var="listaRO"
+                                             value="#{fichaTOControler.listarFTrabajador(user.getIdUsuarios())}">
+                                    <h:column>
+                                        <f:facet name="header"> #{pagesIng.fechaingreso}</f:facet>
+                                        <h:outputText value="#{listaRO.fechaingreso}">
+                                            <f:convertDateTime dateStyle="full" type="date" pattern="yyyy-MM-dd"></f:convertDateTime>
+                                        </h:outputText>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.horarios}</f:facet>
+                                        <h:outputText value="#{listaRO.horariosIdFK.horario}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.Direccioobra}</f:facet>
+                                        <h:outputText value="#{listaRO.fichaObraIdFK.direccionObra}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.estadoobra}</f:facet>
+                                        <h:outputText value="#{listaRO.fichaObraIdFK.estadosIdFK.nombreestado}"/>
+                                    </h:column>
+                                </h:dataTable>   
+                                <h:dataTable style="text-align: center; font-size: 15px" class="table table-responsive-sm" var="listaRO"
+                                             value="#{fichaTOControler.listarFTrabajador(user.getIdUsuarios())}">
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.fechainicio}</f:facet>
+                                        <h:outputText value="#{listaRO.fichaObraIdFK.fechaInicio}">
+                                            <f:convertDateTime dateStyle="full" type="date" pattern="yyyy-MM-dd"></f:convertDateTime>
+                                        </h:outputText>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.fechaentrega}</f:facet>
+                                        <h:outputText value="#{listaRO.fichaObraIdFK.fechaFinal}">
+                                            <f:convertDateTime dateStyle="full" type="date" pattern="yyyy-MM-dd"></f:convertDateTime>
+                                        </h:outputText>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.sucursal}</f:facet>
+                                        <h:outputText value="#{listaRO.fichaObraIdFK.sucursalesIdFK.cuidad}"/>
+                                    </h:column>                 
+                                </h:dataTable>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>   
+            
+        <a  class="button2" data-toggle="modal" data-target="#misdocumentos">
+            <img class="icon" src="../../resources/img/trabajador/tra2.jpg"></img>
+            <p class="texto">#{indexIx.Documentos}</p>
+        </a>
+            <!-- Modal -->
+            <div class="modal fade" id="misdocumentos" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable " role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">#{indexIx.Documentos}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="container animated  fadeInDown">
+                                <h:form class="formulario" enctype="multipart/form-data">
+                                    <div class="input-contenedor">
+                                        <h:panelGrid columns="2">
+                                            <h:outputLabel class="far fa-address-card icon" value=" #{pagesIng.G1}"></h:outputLabel><br />
+                                            <h:inputFile class="inputText" id="archivo" value="#{documentosControler.file}" />
+                                        </h:panelGrid>
+                                    </div>
+                                    <div class="input-contenedor">
+                                        <h:outputLabel class="far fa-address-card icon" for="tipoDoc" value=" #{pagesIng.F7}"></h:outputLabel>
+                                        <h:selectOneMenu   class="form-control"  id="tipoDoc" value="#{documentosControler.tipoExcusa.idTipodeDocumento}" a:placeholder="Tipo de Roles">
+                                            <f:selectItems value="#{documentosControler.listaTipos}"  
+                                                           var="tipos" 
+                                                           itemValue="#{tipos.idTipodeDocumento}"
+                                                           itemLabel="#{tipos.documento}"/>
+                                        </h:selectOneMenu>
+                                    </div><br />
+                                    <div class="hola">
+                                        <h:commandLink style="text-decoration: none" a:type="submit" id="submit" class="button5" action="#{documentosControler.SubirArhivos()}">#{indexEt.Enviar}</h:commandLink>
+                                        <h:messages globalOnly="true" showDetail="true" errorClass="text-danger" infoClass="text-success"/>
+                                    </div><br />
+                                </h:form>
+                            </div>
+                            <h:panelGrid rendered="#{not empty(documentosControler.file)}" columns="2"  >
+                                <h:outputText value="fileName:" />
+                                <h:outputText value="#{documentosControler.file.submittedFileName}" />
+                                <h:outputText value="contentType:" />
+                                <h:outputText value="#{documentosControler.file.contentType}" />
+                                <h:outputText value="size:" />
+                                <h:outputText value="#{documentosControler.file.size}" />
+                            </h:panelGrid>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        <a class="button2"  data-toggle="modal" data-target="#llamados">
+            <img class="icon" src="../../resources/img/contratista/cnt4.png"></img>
+            <p class="texto">Mis Llamados</p>
+        </a>    
+            <!-- Modal -->
+            <div class="modal fade" id="llamados" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">Mis Llamados</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="container-fluid tablast"><br />
+                                <h:dataTable style="text-align: center; font-size: 15px" class="table table-responsive-sm" var="listaA"
+                                             value="#{llamadosControler.listarLlAtencion(user.getIdUsuarios())}">
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.descripcion}</f:facet>
+                                        <h:outputText value="#{listaA.descripcionLlamados}"/>
+                                    </h:column>
+                                    <h:column>
+                                        <f:facet name="header">#{pagesIng.A2}</f:facet>
+                                        <h:outputText value="#{listaA.tipodeLlamadoId.llamado}"/>
+                                    </h:column>
+                                </h:dataTable>   
+                            </div>    
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             
+    </div> 
+    </div>
+        <h:messages globalOnly="true" showDetail="true" errorClass="text-danger" infoClass="text-success"/>
+</h:body>
+</html>

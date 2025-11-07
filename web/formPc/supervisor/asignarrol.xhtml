@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+<h:head>
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0" />
+    <title>WORK IT SAFE</title>
+    <!-- Estilos -->
+    <link href="../../resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_tra/estilos-t-5.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.index_principal/animate.css" rel="stylesheet" type="text/css"/>
+    <link rel="shortcut icon" href="../../resources/img/logo.png" />
+    <link href="../../resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+</h:head>
+<h:body>
+    <div class="container">
+        <h:form class="formulario">
+            <h:inputHidden id="idUsuario" value="#{usuarioControler.usuario.idUsuarios}"> </h:inputHidden><br />
+            <h1 class="animated  fadeInDown">#{pagesIng.E7}</h1>
+            <div class="contenedor">
+                <div class="input-contenedor">
+                    <h:outputLabel class="fas fa-envelope icon" for="correo" value=" #{pagesIng.E8}"></h:outputLabel>
+                    <h:inputText class="inputText"  id="correo" value="#{usuarioControler.usuario.correo}" required="true" a:placeholder="#{indexEti.documentop}"></h:inputText>
+                    <h:message for="correo"></h:message>
+                </div>
+                <div class="input-contenedor">
+                    <h:outputLabel class="fas fa-key icon" for="contraseña" value=" #{pagesIng.E9}"></h:outputLabel>
+                    <h:inputText class="inputText"  id="contraseña" value="#{usuarioControler.usuario.contraseña}" required="true" a:placeholder="#{indexEti.documentop}"></h:inputText>
+                    <h:message for="contraseña"></h:message>
+                </div>
+                <br></br>
+                <div class="input-contenedor">
+                    <h:outputLabel class="fas fa-user-tie icon" for="tipoDoc" value=" #{pagesIng.F1}"></h:outputLabel>
+                    <h:selectOneMenu   class="form-control"  id="tipoDoc" value="#{usuarioControler.tipoRol.idRoles}" a:placeholder="Tipo de Roles">
+                        <f:selectItems value="#{usuarioControler.listaTipos}"  
+                                       var="tipos" 
+                                       itemValue="#{tipos.idRoles}"
+                                       itemLabel="#{tipos.roles}"/>
+                        </h:selectOneMenu>
+                </div>
+                <br></br>
+                <div class="c1">
+                    <h:commandButton class="button" value="#{pagesIng.F2}" action="index_supervisor" actionListener="#{usuarioControler.editarUsuario()}"></h:commandButton><br />    
+                    <a class="button" href="index_supervisor.xhtml" style="text-decoration: none" >#{indexEt.Volver}</a> <br /> <br />     
+                </div>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

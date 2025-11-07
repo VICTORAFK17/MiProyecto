@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+<h:head>
+    <meta charset="UTF-8" />
+    <title>WORK IT SAFE</title> 
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0" />
+    <!-- Estilos -->
+    <link rel="shortcut icon" href="../../resources/img/logo.png"></link>
+    <link href="../../resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.index_usuarios/estilos-contratista.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_tra/all.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/webfonts" rel="stylesheet" />
+    <link href="../../resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.tablas/estilos.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_con/estilos-c-2.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_ing/estilos-i-3.css" rel="stylesheet" type="text/css"/>
+    
+    <link href="../../resources/css/css.tablas/buttons.dataTables.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.tablas/jquery.dataTables.min.css" rel="stylesheet" type="text/css"/>
+    <!-- Scripts --> 
+    <script src="../../resources/js/jquery-3.4.1.slim.min.js" type="text/javascript"></script>
+    <script src="../../resources/js/popper.min.js" type="text/javascript"></script>
+    <script src="../../resources/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="../../resources/js/buscador.js" type="text/javascript"></script>
+    <script src="../../resources/js/buscador_1.js" type="text/javascript"></script>
+    <script src="../../resources/js/buscador_3.js" type="text/javascript"></script>
+    <script src="../../resources/js/buscador_4.js" type="text/javascript"></script>
+    <script src="../../resources/js/buscador_5.js" type="text/javascript"></script>
+    <script src="../../resources/js/tabla.js" type="text/javascript"></script>
+    <script src="../../resources/js/dosventanas.js" type="text/javascript"></script>
+    <!-- Validar Sesión -->
+    <f:event type="preRenderView" listener="#{loginControler.vericarSesion()}" />
+</h:head>
+<h:body>
+    <!-- Navegador -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand btn btn-light" href="index_contratista.xhtml">#{indexEt.Volver} </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item dropdown ">
+                        <a class="nav-link dropdown-toggle" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <i class="fas fa-user icon"></i>
+                        </a>
+                        <div class="dropdown-menu " aria-labelledby="navbarDropdown">
+                            <h:form>
+                                <h:commandLink class="dropdown-item" action="#{loginControler.logout()}" value="#{indexIx.Cerrar}"></h:commandLink>
+                            </h:form> 
+                        </div>
+                    </li>
+                </ul>
+            </div> 
+    </nav>
+    
+    <div id="titulo">
+        <p id="subheader">Contratista</p>
+    </div>	
+
+    <!-- Botones Hover -->
+    <div id="container" style="margin-top: 15px">
+        <div class="container2" style="margin-left: 24%;">
+            
+            <a class="button2" data-toggle="modal" data-target="#inventario">
+                <img class="icon" src="../../resources/img/contratista/cnt1.png"></img>
+                <p class="texto" >#{pagesIng.Inventario}</p>
+            </a>
+                <!-- Modal -->
+                <div class="modal fade" id="inventario" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.Inventario}</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true"><i class="fas fa-times"></i></span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="lateral animated fadeInDown" >
+                                        <div class="formulario">
+                                            <div class="container table-responsive">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <form class="form-inline my-2 my-lg-0 ">
+                                                            <i class="fas fa-search icon" for="direccion"> #{pagesIng.buscar}</i>
+                                                            <input class="form-control mr-sm-2" type="search" placeholder="#{pagesIng.buscar2}" aria-label="Search" id="search" style="width: 200px ; margin: 0px 0px 0px 15px;" />
+                                                            <br/><br /><br />
+                                                        </form>
+                                                        <div class="dt-buttons">
+  
+                                                        </div>
+                                                        <br />
+                                                        <h:dataTable style="font-size: 15px" id="tblData" value="#{inventarioControler.listarInventario(inv)}" var="inventario"  styleClass="table table-hover  table-condensed table-bordered">
+                                                            <h:column>
+                                                                <f:facet name="header">#{pagesIng.Cantidad}</f:facet>
+                                                               <h:outputText id="cantidad" value="#{inventario.cantidad}"></h:outputText>
+                                                           </h:column>
+                                                           <h:column>
+                                                               <f:facet name="header">#{pagesIng.Elemento}</f:facet>
+                                                               <h:outputText id="elemento" value="#{inventario.elemento}"></h:outputText>
+                                                           </h:column>
+                                                           <h:column>
+                                                               <f:facet name="header">#{pagesIng.numserial}</f:facet>
+                                                               <h:outputText id="serial" value="#{inventario.serial}"></h:outputText>
+                                                           </h:column>
+                                                           <h:column>
+                                                               <f:facet name="header">#{pagesIng.tpelemento}</f:facet>
+                                                               <h:outputText id="tipoEl" value="#{inventario.tipodeElementoIdFK.tipo}"></h:outputText>
+                                                           </h:column>
+                                                        </h:dataTable>
+                                                    </div>      
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>    
+                            </div>
+                            <div class="modal-footer">
+                                <a style="color: white" class="btn btn-warning" data-toggle="modal" data-target="#spres">
+                                    #{pagesIng.solicitarPres} <i  class="fas fa-clipboard" />
+                                </a>
+                                <button  class="btn btn-info"  onclick="exportTableToExcel('tblData', 'inventario')">#{pagesIng.Exportar}</button>
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Modal -->
+                <div class="modal fade" id="spres" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-scrollable" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.C2}</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true"><i class="fas fa-times" /></span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="container">
+                                    <h:form style="font-size: 15px" class="formulario animated fadeInDown" id="needs-validation" a:novalidate="form">
+                                    <div class="contenedor">
+                                        <div class="input-contenedor">
+                                            <h:outputLabel class="fas fa-wrench icon" for="tipoDoc" value=" #{pagesIng.tpelemento}"></h:outputLabel>
+                                            <h:selectOneMenu   class="form-control"  id="tipoDoc" value="#{prestamoControler.inventario.idElemento}">
+                                                <f:selectItems value="#{prestamoControler.listainventario}"  
+                                                                   var="tp" 
+                                                                   itemValue="#{tp.idElemento}"
+                                                                   itemLabel="#{tp.elemento}"/>
+                                                </h:selectOneMenu>
+                                        </div><br />
+                                        <div class="input-contenedorD animated fadeInDown">
+                                            <h:outputLabel class="fas fa-calendar-alt icon" for="fechaE" value=" #{pagesIng.fechaEntrada}"></h:outputLabel>
+                                            <h:inputText a:type="date" class="form-control" id="fechaE" value="#{prestamoControler.prestamo.fechadeEntrega}" required="true" a:min="#{prestamoControler.año}-#{prestamoControler.month}-#{prestamoControler.day}">
+                                                <f:convertDateTime pattern="yyyy-mm-dd" ></f:convertDateTime>
+                                            </h:inputText>
+                                            <h:message for="fechaE" errorClass="text-danger"></h:message> 
+                                        </div>
+                                        <br />
+                                        <div class="input-contenedorD animated fadeInDown">
+                                            <h:outputLabel class="fas fa-calendar-alt icon" for="fechaS" value=" #{pagesIng.fechaSalida}"></h:outputLabel>
+                                            <h:inputText a:type="date" class="form-control" id="fechaS" value="#{prestamoControler.prestamo.fechadeSalida}" required="true" a:min="#{prestamoControler.año}-#{prestamoControler.month}-#{prestamoControler.day}">
+                                                <f:convertDateTime pattern="yyyy-mm-dd" ></f:convertDateTime>
+                                            </h:inputText>
+                                            <h:message for="fechaS" errorClass="text-danger"></h:message> 
+                                        </div>
+                                        <p style="text-align: center">
+                                            <h:commandButton type="submit" class="button5" value="#{pagesIng.Registrar}" actionListener="#{prestamoControler.registrarInventario()}"></h:commandButton>
+                                        </p>
+                                    </div>
+                                    </h:form>
+                                </div>  
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            <a  class="button2" data-toggle="modal" data-target="#gll">
+                <img class="icon" src="../../resources/img/contratista/cnt3.jpg"></img>
+                <p class="texto" >#{pagesIng.A10}</p>
+            </a>
+                <!-- Modal -->
+                <div class="modal fade" id="gll" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-scrollable" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.B5}</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true"><i class="fas fa-times"></i></span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <h:form style="font-size: 15px" class="formulario animated fadeInDown"  a:novalidate="form">
+                                    <div class="input-contenedor">
+                                        <h:outputLabel class="fas fa-id-badge icon" for="tipoLla" value=" #{pagesIng.A2}"></h:outputLabel>
+                                        <h:selectOneMenu   class="form-control"  id="tipoLla" value="#{llamadosControler.tipoDeLlamado.idTipoLlamado}">
+                                            <f:selectItems value="#{llamadosControler.listaLlamado}"  
+                                                               var="tp" 
+                                                               itemValue="#{tp.idTipoLlamado}"
+                                                               itemLabel="#{tp.llamado}"/>
+                                            </h:selectOneMenu>
+                                    </div><br />
+                                    <div class="input-contenedor animated fadeInDown">
+                                        <h:outputLabel class="fas fa-align-left icon" for="descripcion1" value=" #{pagesIng.A3}"></h:outputLabel>
+                                        <h:inputTextarea class="form-control" id="descripcion1" a:placeholder="Escribe tu mensaje" value="#{llamadosControler.llamadosAtencion.descripcionLlamados}"></h:inputTextarea>
+                                        <h:message for="descripcion1" errorClass="text-danger"></h:message> 
+                                    </div><br />
+                                    <div class="input-contenedor">
+                                        <h:outputLabel class="fas fa-id-card  icon" for="DocTo" value=" #{pagesIng.documenttrabajador}"></h:outputLabel>
+                                        <h:selectOneMenu   class="form-control"  id="Docto" value="#{llamadosControler.ftrabajador.idfichatrabajador}">
+                                            <f:selectItems value="#{llamadosControler.listaFichaTrabajador}"  
+                                                               var="tpS" 
+                                                               itemValue="#{tpS.idfichatrabajador}"
+                                                               itemLabel="#{tpS.documento}"/>
+                                            </h:selectOneMenu>
+                                    </div>
+                                    <p style="text-align: center">
+                                        <h:commandButton class="button5" value="#{pagesIng.Registrar}" actionListener="#{llamadosControler.registrarLLamado()}"></h:commandButton>
+                                    </p>
+                                </h:form> 
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            <a  class="button3" data-toggle="modal" data-target="#documentos">
+                <img class="icon" src="../../resources/img/contratista/cnt4.png"></img>
+                <p class="texto">#{pagesIng.A4}</p>
+            </a>
+                <!-- Modal -->
+                <div class="modal fade" id="documentos" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-scrollable modal-xl" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.B4}</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true"><i class="fas fa-times"></i></span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="lateral animated fadeInDown" >
+                                        <div class="formulario">
+                                            <div class="container table-responsive">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <form class="form-inline my-2 my-lg-0 ">
+                                                            <i class="fas fa-search icon" for="direccion"> #{pagesIng.buscar}</i>
+                                                            <input class="form-control mr-sm-2" type="search" placeholder=" #{pagesIng.buscar2}" aria-label="Search" id="search1" style="width: 200px ; margin: 0px 0px 0px 15px;" />
+                                                            <br/><br /><br />
+                                                        </form>
+                                                        <h:dataTable style="font-size: 15px" id="tblData1" value="#{llamadosControler.listarLlamado(lla)}" var="llamado"  styleClass="table table-hover  table-condensed table-bordered">
+                                                            <h:column>
+                                                                <f:facet name="header">#{pagesIng.A2}</f:facet>
+                                                               <h:outputText id="tipoLla" value="#{llamado.tipodeLlamadoId.llamado}"></h:outputText>
+                                                            </h:column>
+                                                            <h:column>
+                                                                <f:facet name="header">#{pagesIng.descripcion}</f:facet>
+                                                               <h:outputText id="descripcion" value="#{llamado.descripcionLlamados}"></h:outputText>
+                                                            </h:column>
+                                                            <h:column>
+                                                               <f:facet name="header">#{pagesIng.B8}</f:facet>
+                                                               <h:outputText id="nombre" value="#{llamado.fichaTrabajadorIdFK.nombres}"></h:outputText>
+                                                            </h:column>
+                                                            <h:column>
+                                                                <f:facet name="header">#{pagesIng.B9}</f:facet>
+                                                               <h:outputText id="apellido" value="#{llamado.fichaTrabajadorIdFK.apellidos}"></h:outputText>
+                                                            </h:column>
+                                                            <h:column>
+                                                                <f:facet name="header">#{pagesIng.documenttrabajador}</f:facet>
+                                                               <h:outputText id="documento" value="#{llamado.fichaTrabajadorIdFK.documento}"></h:outputText>
+                                                            </h:column>
+                                                            <h:column>
+                                                                <f:facet name="header">#{pagesIng.Eliminar}</f:facet>
+                                                                <h:form style="text-align: center">
+                                                                    <h:commandLink class="btn btn-danger" actionListener="#{llamadosControler.eliminarLlamado(llamado)}">
+                                                                            <i class="fas fa-window-close"></i>
+                                                                        </h:commandLink>
+                                                                </h:form>
+                                                            </h:column>
+                                                            <h:column>   
+                                                                <f:facet name="header">#{pagesIng.Actualizar}</f:facet>
+                                                                <h:form style="text-align: center">
+                                                                    <h:commandLink class="btn btn-warning" action="#{llamadosControler.consultarLlamado(llamado)}" >
+                                                                        <i class="fas fa-edit" ></i>
+                                                                    </h:commandLink>
+                                                                </h:form>                 
+                                                            </h:column>
+                                                        </h:dataTable>
+                                                    </div>      
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>    
+                                </div>
+                            <div class="modal-footer">
+                                <a style="color: white" class="btn btn-primary" data-toggle="modal" data-target="#gll">
+                                    #{pagesIng.Agreagar} <i class="fas fa-plus" />
+                                </a>
+                                <button  class="btn btn-info" onclick="exportTableToExcel('tblData1')">#{pagesIng.Exportar}</button>
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+        </div>      
+        
+            <a class="button1" style="margin-left: 9%" data-toggle="modal" data-target="#cllamados">
+                <img class="icon" src="../../resources/img/contratista/cnt2.jpg"></img>
+                <p class="texto">#{pagesIng.B10}</p>
+            </a>
+                <!-- Modal -->
+                <div class="modal fade" id="cllamados" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.B10}</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true"><i class="fas fa-times"></i></span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="lateral animated fadeInDown" >
+                                        <div class="formulario">
+                                            <div class="container table-responsive">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <form class="form-inline my-2 my-lg-0 ">
+                                                            <i class="fas fa-search icon" for="direccion"> #{pagesIng.buscar} </i>
+                                                            <input class="form-control mr-sm-2" type="search" placeholder="#{pagesIng.buscar2}" aria-label="Search" id="search3" style="width: 200px ; margin: 0px 0px 0px 15px;" />
+                                                            <br/><br /><br />
+                                                        </form>
+                                                        <br />
+                                                        <h:dataTable style="font-size: 15px" id="tblData3" value="#{documentosControler.listarDocumentos(doc)}" var="documentos" styleClass="table table-hover table-condensed table-bordered border-dark">
+                                                            <h:column>
+                                                                <f:facet name="header">
+                                                                    <h:outputText value="#{pagesIng.A5}"/>
+                                                                </f:facet>
+                                                                <h:outputText value="#{documentos.nombredelArchivo}"/>
+                                                            </h:column>
+                                                            <h:column>
+                                                                <f:facet name="header">#{pagesIng.A6}</f:facet>
+                                                                <h:outputText id="correo" value="#{documentos.tipodedocumentoIdFK.documento}"></h:outputText>
+                                                            </h:column>
+                                                            <h:column>
+                                                                <f:facet name="header">
+                                                                    <h:outputText value="#{pagesIng.A7}"/>
+                                                                </f:facet>
+                                                                <h:outputLink value="#{documentos.rutadelArchivo}" target="new">#{pagesIng.B6}</h:outputLink>
+                                                            </h:column>
+                                                            <h:column>
+                                                                <f:facet name="header">#{pagesIng.Eliminar}</f:facet>
+                                                                <h:form>
+                                                                    <h:commandLink class="btn btn-danger" actionListener="#{documentosControler.eliminarDocumento(documentos)}" style=" margin: 0px 0px 0px 25px;">
+                                                                            <i class="fas fa-window-close"></i>
+                                                                        </h:commandLink>
+                                                                </h:form>
+                                                            </h:column>
+                                                        </h:dataTable>
+                                                    </div>      
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>    
+                                </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+            <a class="button2" data-toggle="modal" data-target="#rnovedad">
+                <img class="icon" src="../../resources/img/contratista/cnt5.jpg"></img>
+                <p class="texto">#{pagesIng.C1}</p>
+            </a>
+                <!-- Modal -->
+                <div class="modal fade" id="rnovedad" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-scrollable" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.C1}</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true"><i class="fas fa-times"></i></span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <h:form style="font-size: 15px" class="formulario animated fadeInDown" id="formEjemplo" a:novalidate="form">
+                                <div class="contenedor">
+                                    <div class="input-contenedor">
+                                        <h:outputLabel class="fas fa-wrench icon" for="tipoEl" value=" #{pagesIng.tpelemento}"></h:outputLabel>
+                                        <h:selectOneMenu   class="form-control"  id="tipoEl" value="#{novedadesControler.inventario.idElemento}">
+                                            <f:selectItems value="#{novedadesControler.listainventario}"  
+                                                               var="tp" 
+                                                               itemValue="#{tp.idElemento}"
+                                                               itemLabel="#{tp.elemento}"/>
+                                            </h:selectOneMenu>
+                                    </div><br />
+                                    <div class="input-contenedorD animated fadeInDown">
+                                        <h:outputLabel class="fas fa-align-left icon" for="descripcion" value=" #{pagesIng.descripcion}"></h:outputLabel>
+                                        <h:inputTextarea class="form-control" id="descripcion" a:placeholder="Escribe tu mensaje" value="#{novedadesControler.novedades.descripcionNovedades}"></h:inputTextarea>
+                                        <h:message for="descripcion" errorClass="text-danger"></h:message> 
+                                    </div><br></br>
+                                    <p style="text-align: center">
+                                        <h:commandButton type="submit" class="button5"  value="#{pagesIng.Registrar}" actionListener="#{novedadesControler.registrarNovedad()}"></h:commandButton>
+                                    </p>
+                                </div>
+                                </h:form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                
+            <a class="button3" data-toggle="modal" data-target="#personal">
+                <img class="icon" src="../../resources/img/contratista/cnt6.png"></img>
+                <p class="texto">#{pagesIng.P1} </p>
+            </a>
+                <!-- Modal -->
+                <div class="modal fade" id="personal" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.listarPer}</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true"><i class="fas fa-times"></i></span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="lateral animated fadeInDown" >
+                                    <div class="formulario">
+                                        <div class="container table-responsive">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <h2 class="estilo" style="text-align: center"></h2>
+                                                    <form class="form-inline my-2 my-lg-0 ">
+                                                        <i class="fas fa-search icon" for="direccion"> #{pagesIng.buscar} </i>
+                                                        <input class="form-control mr-sm-2" type="search" placeholder="#{pagesIng.buscar2}" aria-label="Search" id="search4" style="width: 200px ; margin: 0px 0px 0px 15px;" />
+                                                    </form>
+                                                    <br />
+                                                    <h:dataTable style="font-size: 15px" id="tblData4" value="#{fichaTOControler.listarFTO(FTO)}" var="obra" styleClass="table table-hover  table-condensed table-bordered">
+                                                        <h:column>
+                                                            <f:facet name="header">#{pagesIng.fechaingreso}</f:facet>
+                                                            <h:outputText value="#{obra.fechaingreso}">
+                                                                <f:convertDateTime dateStyle="full" type="date" pattern="yyyy-MM-dd"></f:convertDateTime>
+                                                            </h:outputText>
+                                                        </h:column>
+                                                        <h:column>
+                                                            <f:facet name="header">#{pagesIng.Direccioobra}</f:facet>
+                                                            <h:outputText value="#{obra.fichaObraIdFK.direccionObra}"></h:outputText>
+                                                        </h:column>
+                                                        <h:column>
+                                                            <f:facet name="header">#{pagesIng.documenttrabajador}</f:facet>
+                                                            <h:outputText value="#{obra.fichaTrabajadorIdFK.documento}"></h:outputText>
+                                                        </h:column>
+                                                        <h:column>
+                                                            <f:facet name="header">#{pagesIng.horarios}</f:facet>
+                                                            <h:outputText value="#{obra.horariosIdFK.horario}"></h:outputText>
+                                                        </h:column>
+                                                    </h:dataTable>
+                                                </div>      
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>   
+                            </div>
+                            <div class="modal-footer">
+                                <div class="dt-buttons">
+                                    <h:form>
+                                        <button class="btn btn-info"  onclick="exportTableToExcel('tblData4')">#{pagesIng.Exportar}</button>
+                                    </h:form>    
+                                </div>
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>    
+                
+            <a class="button2" data-toggle="modal" data-target="#fpersonal">
+                <img class="icon" src="../../resources/img/contratista/cnt7.jpg"></img>
+                <p class="texto">Fichas personal</p>
+            </a>
+                <!-- Modal -->
+                <div class="modal fade" id="fpersonal" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.B7}</h5>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true"><i class="fas fa-times"></i></span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="lateral animated fadeInDown" >
+                                    <div class="formulario">
+                                        <div class="container table-responsive">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <form class="form-inline my-2 my-lg-0 ">
+                                                        <i class="fas fa-search icon" for="direccion"> #{pagesIng.buscar} </i>
+                                                        <input class="form-control mr-sm-2" type="search" placeholder=" #{pagesIng.buscar2}" aria-label="Search" id="search5" style="width: 200px ; margin: 0px 0px 0px 15px;" />
+                                                        <br/><br /><br />
+                                                    </form>
+                                                    <br />
+                                                    <h:dataTable style="font-size: 15px" id="tblData5" value="#{fichaControler.listarFicha(ft)}" var="ftrabajador"  styleClass="table table-hover  table-condensed table-bordered">
+                                                        <h:column class="thead-dark column">
+                                                            <f:facet name="header">#{pagesIng.A8}</f:facet>     
+                                                            <h:outputText value="#{ftrabajador.nombres}"></h:outputText>
+                                                        </h:column>    
+                                                        <h:column class="thead-dark">
+                                                            <f:facet name="header">#{pagesIng.A9}</f:facet>
+                                                            <h:outputText value="#{ftrabajador.apellidos}"></h:outputText>
+                                                        </h:column> 
+                                                        <h:column class="thead-dark">
+                                                            <f:facet name="header">#{pagesIng.B1}</f:facet>
+                                                            <h:outputText value="#{ftrabajador.documento}"></h:outputText>
+                                                        </h:column>  
+                                                        <h:column class="thead-dark">
+                                                            <f:facet name="header">#{pagesIng.B2}</f:facet>
+                                                            <h:outputText value="#{ftrabajador.cursoAlturaIdFK.cursosDeAltura}"></h:outputText>
+                                                        </h:column>  
+                                                        <h:column class="thead-dark">
+                                                            <f:facet name="header">#{pagesIng.B3}</f:facet>
+                                                            <h:outputText value="#{ftrabajador.seguroSocialIdFK.seguro}"></h:outputText>
+                                                        </h:column> 
+                                                    </h:dataTable>
+                                                </div>      
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>   
+                            </div>
+                            <div class="modal-footer">
+                                <div class="dt-buttons">
+                                    <h:form>
+                                        <button class="btn btn-info"  onclick="exportTableToExcel('tblData5')">#{pagesIng.Exportar}</button>
+                                    </h:form>    
+                                </div>
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+             <a class="button2" data-toggle="modal" data-target="#cor">
+            <img class="icon" src="../../resources/img/supervisor/icon6.png"></img>
+            <p class="texto">#{indexIx.Correo}</p>
+        </a>
+            <!-- Modal -->
+            <div class="modal fade" id="cor" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-scrollable" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalScrollableTitle">#{pagesIng.F3}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true"><i class="fas fa-times" /></span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <h:form class="formulario2 animated fadeInDown"><br></br>
+                                <div class="contenedor" >
+                                    <div style="text-align: left" class="input-contenedor animated fadeInDown">
+                                        <h:outputLabel class="fas fa-edit icon"  for="asunto" value=" #{pagesIng.C3}"> </h:outputLabel>  
+                                        <h:inputText  id="asunto" value="#{controladorMail.asunto}"  class="form-control" tabindex="1"></h:inputText>
+                                    </div><br/>
+                                    <div style="text-align: left" class="input-contenedor animated fadeInDown">
+                                        <h:outputLabel class="fas fa-user-edit icon" for="mensaje" value=" #{pagesIng.C4}"></h:outputLabel>
+                                        <h:inputTextarea  id="mensaje" value="#{controladorMail.mensaje}" class="form-control" tabindex="1"></h:inputTextarea>
+                                    </div><br/>
+                                    <div style="text-align: left" class="input-contenedor animated fadeInDown">
+                                        <h:outputLabel class="fas fa-user icon" for="destinatario" value=" #{pagesIng.C5}"></h:outputLabel>
+                                        <h:inputText  id="destinatario" value="#{controladorMail.destinatario}" class="form-control" tabindex="1"></h:inputText>
+                                    </div><br />
+                                    <p style="text-align: center">
+                                        <h:commandButton class="button5" action="#{controladorMail.enviarCorreo()}" value="#{pagesIng.C6}"></h:commandButton>
+                                    </p>
+                                </div>
+                            </h:form> 
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div style="font-size: 20px">
+        <h:messages globalOnly="true" showDetail="true" errorClass="text-danger" infoClass="text-success"/>
+    </div>
+</h:body>
+</html>

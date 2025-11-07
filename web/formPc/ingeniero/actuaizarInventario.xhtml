@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>WORK IT SAFE</title> 
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0"/>
+    <!-- Estilos -->
+    <link rel="shortcut icon" href="../../resources/img/logo.png"/>     
+    <link href="../../resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_ing/estilos-i-8.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.index_principal/animate.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+</h:head>
+<h:body>
+    <div class="container">
+        <h:form class="formulario animated fadeInDown" id="formEjemplo2"><br></br>
+        <h:inputHidden id="idElemento" value="#{inventarioControler.inventario.idElemento}"></h:inputHidden>
+        <h1 class="animated  fadeInDown">#{pagesIng.actualizarIn}</h1>
+            <div class="contenedor">
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-users icon" for="cantidad" value=" #{pagesIng.cantObre}"></h:outputLabel>
+                    <h:inputText a:type="number" a:min="0" class="form-control input-number" id="cantidad" a:placeholder="#{pagesIng.cantObre}" value="#{inventarioControler.inventario.cantidad}" required="true" />
+                    <h:message for="cantidad" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-wrench icon" for="elemento" value=" #{pagesIng.Elemento}"> </h:outputLabel>
+                    <h:inputText class="form-control" id="elemento" value="#{inventarioControler.inventario.elemento}" required="true"></h:inputText>
+                    <h:message for="elemento" errorClass="text-danger"></h:message>
+                </div>
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-barcode icon" for="serial" value=" #{pagesIng.Serial}"></h:outputLabel>
+                    <h:inputText id="serial" value="#{inventarioControler.inventario.serial}" class="form-control" required="true"></h:inputText> 
+                    <h:message for="serial" errorClass="text-danger"></h:message>
+                </div>
+                <div class="input-contenedor">
+                    <h:outputLabel class="fas fa-screwdriver icon" for="tipoEl" value=" #{pagesIng.tpelemento}"></h:outputLabel>
+                    <h:selectOneMenu   class="form-control"  id="tipoEl" value="#{inventarioControler.tipoElemento.idTipoElemento}">
+                        <f:selectItems value="#{inventarioControler.listaElemento}"  
+                                           var="tp" 
+                                           itemValue="#{tp.idTipoElemento}"
+                                           itemLabel="#{tp.tipo}"/>
+                        </h:selectOneMenu>
+                </div>
+                <p style="text-align: center">
+                    <h:commandButton type="submit" class="button" value="#{pagesIng.Actualizar}" action="index_ingeniero" actionListener="#{inventarioControler.actualizarInventario()}"></h:commandButton><br />
+                    <a class="button" href="index_ingeniero.xhtml" style="text-decoration: none" >#{indexEt.Volver}</a> <br /> <br />     
+                </p>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

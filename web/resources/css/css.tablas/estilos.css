@@ -1,0 +1,42 @@
+*{
+     
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+   
+}
+.lateral{
+    width:100%;
+   
+ 
+
+}
+
+.estilo{
+margin: 30px 0px ;
+}
+
+.tamañoinput{
+height: 400px;
+}
+
+.t1{
+    border: 1px solid black;
+}
+
+/*RESPONSIVE¨*/
+@media screen and (max-width: 533px){
+
+
+.formulario{
+width: 100%;
+float: left;
+}
+.estilo{
+margin: 10px 0px ;
+}
+.lateral{
+    width:100%;  
+
+}
+}

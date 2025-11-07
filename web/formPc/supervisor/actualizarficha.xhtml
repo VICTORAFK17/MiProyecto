@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+<h:head>
+    <meta charset="UTF-8" />
+    <title>WORK IT SAFE</title> 
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0" />
+    <!-- Estilos -->
+    <link rel="shortcut icon" href="../../resources/img/logo.png" />
+    <link href="../../resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.index_principal/animate.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_sup/estilos-s-2_1.css" rel="stylesheet" type="text/css"/>
+    <!-- Scripts --> 
+    <script src="../../resources/js/jquery-3.4.1.slim.min.js" type="text/javascript"></script>
+    <script>
+        $('.input-number').on('input', function () { 
+    this.value = this.value.replace(/[^0-9]/g,'');
+    });
+    </script>
+</h:head>  
+<h:body>
+    <div class="container" >
+        <h:form class="formulario animated fadeInDown" id="formEjemplo"><br></br>
+            <h:inputHidden id="idUsuario" value="#{fichaControler.ftrabajador.idfichatrabajador}"> </h:inputHidden>
+            <h1 class="animated  fadeInDown">#{pagesIng.C7}</h1>
+            <div class="contenedor">
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-user icon" for="nombre" value=" #{pagesIng.C8}"></h:outputLabel>
+                    <h:inputText class="form-control" id="nombre" value="#{fichaControler.ftrabajador.nombres}" required="true" />
+                    <h:message for="nombre" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-user icon" for="apellidos" value=" #{pagesIng.C9}"></h:outputLabel>
+                    <h:inputText class="form-control" id="apellidos" value="#{fichaControler.ftrabajador.apellidos}" required="true" />
+                    <h:message for="apellidos" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-id-card icon" for="documento" value=" #{pagesIng.D1}"></h:outputLabel>
+                    <h:inputText a:type="number" a:min="0" class="form-control input-number" id="documento" value="#{fichaControler.ftrabajador.documento}" required="true" />
+                    <h:message for="documento" errorClass="text-danger"/>
+                </div> 
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-mobile icon" for="celular" value=" #{pagesIng.D2}"></h:outputLabel>
+                    <h:inputText class="form-control" id="celular" value="#{fichaControler.ftrabajador.celular}" required="true" />
+                    <h:message for="celular" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-phone icon" for="telefono" value=" #{pagesIng.D3}"></h:outputLabel>
+                    <h:inputText class="form-control" id="telefono" value="#{fichaControler.ftrabajador.telefono}" required="true" />
+                    <h:message for="telefono" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-search-location icon" for="direccion" value=" #{pagesIng.D4}"></h:outputLabel>
+                    <h:inputText class="form-control" id="direccion" value="#{fichaControler.ftrabajador.direccion}" required="true" />
+                    <h:message for="direccion" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-search-location icon" for="barrio" value=" #{pagesIng.D5}"></h:outputLabel>
+                    <h:inputText class="form-control" id="barrio" value="#{fichaControler.ftrabajador.barrio}" required="true" />
+                    <h:message for="barrio" errorClass="text-danger"/>
+                </div>
+
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-restroom icon" for="estadocivil" value=" #{pagesIng.D7}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control"  value="#{fichaControler.estado.idEstadoCivil}">
+                        <f:selectItems value="#{fichaControler.listaestado}"
+                                           var="tiposEs" 
+                                           itemValue="#{tiposEs.idEstadoCivil}"
+                                           itemLabel="#{tiposEs.estadoCivil}"/>
+                    </h:selectOneMenu>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-calendar-alt icon" for="fechadenacimiento" value=" #{pagesIng.D6}"></h:outputLabel>
+                    <h:inputText a:type="date" class="form-control" id="fechadenacimiento" value="#{fichaControler.ftrabajador.fechadeNacimiento}" required="true">
+                        <f:convertDateTime pattern="yyyy-mm-dd" ></f:convertDateTime>
+                    </h:inputText>
+                    <h:message for="fechadenacimiento" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-globe-americas icon" value=" #{pagesIng.D8}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control"  value="#{fichaControler.sucursal.idSucursales}">
+                        <f:selectItems value="#{fichaControler.listasucursal}"
+                                           var="tipos" 
+                                           itemValue="#{tipos.idSucursales}"
+                                           itemLabel="#{tipos.cuidad}"/>
+                    </h:selectOneMenu>
+                </div>
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-tint icon" for="rh" value=" #{pagesIng.D9}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control" value="#{fichaControler.gsanguineos.idGruposSanguineos}">
+                        <f:selectItems value="#{fichaControler.listagrupos}"
+                                           var="tipt" 
+                                           itemValue="#{tipt.idGruposSanguineos}"
+                                           itemLabel="#{tipt.grupoSanguineo}"/>
+                    </h:selectOneMenu>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-user-shield icon" for="segurosocial" value=" #{pagesIng.E1}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control"  value="#{fichaControler.seguro.idSeguroSocial}">
+                        <f:selectItems value="#{fichaControler.listaseguro}"
+                                           var="tipoSe" 
+                                           itemValue="#{tipoSe.idSeguroSocial}"
+                                           itemLabel="#{tipoSe.seguro}"/>
+                    </h:selectOneMenu>
+                </div>
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-hard-hat icon" for="cursosdealturas" value=" #{pagesIng.E2}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control"  value="#{fichaControler.cursos.idCursosAlturas}">
+                        <f:selectItems value="#{fichaControler.listacursos}"
+                                           var="tipoC" 
+                                           itemValue="#{tipoC.idCursosAlturas}"
+                                           itemLabel="#{tipoC.cursosDeAltura}"/>
+                    </h:selectOneMenu>
+                </div>
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-hospital-alt icon" value=" #{pagesIng.E3}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control"  value="#{fichaControler.eps.idEPS}">
+                        <f:selectItems value="#{fichaControler.listaEps}"
+                                           var="tipo" 
+                                           itemValue="#{tipo.idEPS}"
+                                           itemLabel="#{tipo.eps}"/>
+                    </h:selectOneMenu>
+                </div> 
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-user-shield icon" value=" #{pagesIng.E4}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control" value="#{fichaControler.arl.idARL}">
+                        <f:selectItems value="#{fichaControler.listaArl}"
+                                           var="tip" 
+                                           itemValue="#{tip.idARL}"
+                                           itemLabel="#{tip.arl}"/>
+                    </h:selectOneMenu>
+                </div>
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-hospital-alt icon" value=" #{pagesIng.E5}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control" value="#{fichaControler.fpension.idFondodePesion}">
+                        <f:selectItems value="#{fichaControler.listaFondo}"
+                                           var="ti" 
+                                           itemValue="#{ti.idFondodePesion}"
+                                           itemLabel="#{ti.fondodePension}"/>
+                    </h:selectOneMenu>
+                </div> 
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-user icon" value=" #{pagesIng.E6}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control" value="#{fichaControler.usuario.idUsuarios}">
+                        <f:selectItems value="#{fichaControler.listaUsuarios}"
+                                           var="tipU" 
+                                           itemValue="#{tipU.idUsuarios}"
+                                           itemLabel="#{tipU.correo}"/>
+                    </h:selectOneMenu>
+                </div>
+                <p>
+                    <h:form>
+                        <h:commandButton class="button" action="index_supervisor"  actionListener="#{fichaControler.editarUsuario()}" id="btnLimpiar" value="#{pagesIng.Actualizar}"></h:commandButton>
+                        <a class="button" href="index_supervisor.xhtml" style="text-decoration: none" >#{indexEt.Volver}</a> <br /> <br />     
+                    </h:form>
+                </p>
+            </div>
+        </h:form>
+        <h:messages globalOnly="true" showDetail="true" errorClass="text-danger" infoClass="text-success"/>
+    </div>    
+</h:body>
+</html>

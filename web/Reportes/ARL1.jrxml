@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="97b872d5-20d4-4b43-ac3e-f983d68529c6">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT
+     count(ARL_Id_FK) AS Total,
+     arl.`arl`
+FROM
+     `arl` arl,
+     `ficha_trabajador` ficha_trabajador
+WHERE
+     ARL_Id_FK = Id_ARL
+GROUP BY
+     ARL]]>
+	</queryString>
+	<field name="Total" class="java.lang.Long"/>
+	<field name="arl" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="125" splitType="Stretch">
+			<staticText>
+				<reportElement x="226" y="38" width="100" height="20" uuid="234478a2-d5d5-43f9-a7e5-b1dd0cb03053"/>
+				<textElement>
+					<font fontName="Candara" size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[WORK IF SAFE ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="113" y="58" width="355" height="45" uuid="f044ca85-a9d3-4750-a49c-968b5075f541"/>
+				<textElement>
+					<font fontName="Candara" size="28" isBold="true"/>
+				</textElement>
+				<text><![CDATA[EPS CON MAS AFILIADOS]]></text>
+			</staticText>
+			<image>
+				<reportElement x="0" y="12" width="100" height="71" uuid="de013784-f743-4b2b-9f30-5639ec98611e"/>
+				<imageExpression><![CDATA["C:\\Users\\Jurggen Acevedo\\Documents\\NetBeansProjects\\WIS\\web\\resources\\img\\logo.png"]]></imageExpression>
+			</image>
+			<line>
+				<reportElement x="-19" y="115" width="593" height="1" forecolor="#FF9900" backcolor="#FF9900" uuid="14fc2c4c-a481-4d72-8760-7303685ea66f"/>
+				<graphicElement>
+					<pen lineWidth="4.5"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<summary>
+		<band height="326" splitType="Stretch">
+			<barChart>
+				<chart>
+					<reportElement x="62" y="42" width="419" height="256" uuid="88dd0123-cd63-4300-a574-eea0f9cd5356"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<categoryDataset>
+					<categorySeries>
+						<seriesExpression><![CDATA[$F{arl}]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{arl}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{Total}]]></valueExpression>
+					</categorySeries>
+				</categoryDataset>
+				<barPlot>
+					<plot/>
+					<itemLabel/>
+					<categoryAxisFormat>
+						<axisFormat/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat/>
+					</valueAxisFormat>
+				</barPlot>
+			</barChart>
+		</band>
+	</summary>
+</jasperReport>

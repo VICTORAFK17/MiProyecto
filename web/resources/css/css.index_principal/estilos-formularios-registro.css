@@ -1,0 +1,52 @@
+.formulario{
+    margin-top: 150px;
+    border: 0px solid #FFC900;
+    margin-top: 30px;
+}
+
+.formulario h1{
+    text-align: center;
+    color: black;
+    font-size: 30px;
+}
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="password"]{
+    height: auto;
+    font-size: 15px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+}
+.input-contenedor2{
+    float: left;
+    width: 99%;
+    margin: 3px ;
+    margin-bottom: 5px;
+    border: 0px solid #aaa;
+    bottom: 200px;
+}
+.button{
+    border: none;
+    width: auto;
+    color: white;
+    font-size: 20px;
+    background:  #1a2537;
+    padding: 5px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 20px;
+}
+.button:hover{
+    background: cadetblue;
+}
+.c4{
+    color: white;
+}
+.c4:hover{
+    color:yellow;
+}

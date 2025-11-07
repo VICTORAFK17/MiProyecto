@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+<h:head>
+    <meta charset="UTF-8" />
+    <title>WORK IT SAFE</title> 
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0" />
+    <!-- Estilos -->
+    <link rel="shortcut icon" href="../../resources/img/logo.png" />
+    <link href="../../resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_ing/estilos-i-8.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.index_principal/animate.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+    <!-- Scripts --> 
+    <script src="../../resources/js/jquery-3.4.1.slim.min.js" type="text/javascript"></script>
+    <script>
+        $('.input-number').on('input', function () { 
+    this.value = this.value.replace(/[^0-9]/g,'');
+    });
+    </script>
+</h:head>  
+<h:body>
+    <div class="container" >
+        <h:form class="formulario animated fadeInDown" id="formEjemplo"><br></br>
+            <h:inputHidden id="idFichaObra" value="#{fichaOControler.fichao.idObra}"></h:inputHidden>    
+            <h1 class="animated  fadeInDown">#{pagesIng.ActualizarFO}</h1>
+            <div class="contenedor">
+                <div class="input-contenedor animated fadeInDown">
+                    <h:outputLabel class="fas fa-search-location icon" for="direccion" value=" #{pagesIng.Direccioobra}"></h:outputLabel>
+                    <h:inputText  class="form-control" id="direccion" value="#{fichaOControler.fichao.direccionObra}" required="true" />
+                    <h:message for="direccion" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-donate icon" for="cantidad" value=" #{pagesIng.cantObre}"></h:outputLabel>
+                    <h:inputText a:min="0" a:type="number" class="form-control input-number" id="cantidad"  value="#{fichaOControler.fichao.cantidadPersonal}" required="true" />
+                    <h:message for="cantidad" errorClass="text-danger"/>
+                </div> 
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-donate icon" for="prosupuesto" value=" #{pagesIng.presupuesto}"></h:outputLabel>
+                    <h:inputText a:min="0" a:type="number" class="form-control input-number" id="prosupuesto"  value="#{fichaOControler.fichao.prosupuesto}" required="true" />
+                    <h:message for="prosupuesto" errorClass="text-danger"/>
+                </div> 
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-calendar-alt icon" for="fechadeinicio" value=" #{pagesIng.fechainicio}"></h:outputLabel>
+                    <h:inputText a:type="date" class="form-control" id="fechadeinicio" value="#{fichaOControler.fichao.fechaInicio}" required="true">
+                        <f:convertDateTime pattern="yyyy-mm-dd" ></f:convertDateTime>
+                    </h:inputText>
+                    <h:message for="fechadeinicio" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-globe-americas icon" value=" #{pagesIng.sucursal}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control"  value="#{fichaOControler.sucursal.idSucursales}">
+                        <f:selectItems value="#{fichaOControler.listaSucursal}"
+                                           var="tipos" 
+                                           itemValue="#{tipos.idSucursales}"
+                                           itemLabel="#{tipos.cuidad}"/>
+                    </h:selectOneMenu>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-calendar-alt icon" for="fechadeentrega" value=" #{pagesIng.fechaentrega}"></h:outputLabel>
+                    <h:inputText a:type="date" class="form-control" id="fechadeentrega" value="#{fichaOControler.fichao.fechaFinal}" required="true">
+                        <f:convertDateTime pattern="yyyy-mm-dd" ></f:convertDateTime>
+                    </h:inputText>
+                    <h:message for="fechadeentrega" errorClass="text-danger"/>
+                </div>
+                <div class="input-contenedor animated  fadeInDown">
+                    <h:outputLabel class="fas fa-hammer icon" value=" #{pagesIng.estadoobra}"></h:outputLabel>
+                    <h:selectOneMenu  class="form-control"  value="#{fichaOControler.esta.idEstado}">
+                        <f:selectItems value="#{fichaOControler.listaEstados}"
+                                           var="tiposE" 
+                                           itemValue="#{tiposE.idEstado}"
+                                           itemLabel="#{tiposE.nombreestado}"/>
+                    </h:selectOneMenu>
+                </div>
+                <p style="text-align: center">
+                    <h:form>
+                        <h:commandButton class="button" action="index_ingeniero"  actionListener="#{fichaOControler.editarFichaO()}" id="btnLimpiar" value="#{pagesIng.Actualizar}"></h:commandButton><br />
+                        <a class="button" href="index_ingeniero.xhtml" style="text-decoration: none" >#{indexEt.Volver}</a> <br /> <br />     
+                    </h:form>
+                </p>
+            </div>
+        </h:form>
+    </div>    
+</h:body>
+</html>

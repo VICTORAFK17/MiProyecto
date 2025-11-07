@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b8e93779-8562-44de-b143-84354c4be906">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT
+     count(Curso_Altura_Id_FK) AS TOTAL,
+     cursoalturas.`Cursos_De_Altura`
+FROM
+     `ficha_trabajador` ficha_trabajador,
+     `cursoalturas` cursoalturas
+WHERE
+     Curso_Altura_Id_FK = Id_Cursos_Alturas
+GROUP BY
+     Cursos_De_Altura]]>
+	</queryString>
+	<field name="TOTAL" class="java.lang.Long"/>
+	<field name="Cursos_De_Altura" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="198" splitType="Stretch">
+			<staticText>
+				<reportElement x="223" y="15" width="100" height="43" uuid="b4c50e76-12b2-41a7-86a0-52c8a9c252d4"/>
+				<textElement>
+					<font fontName="Candara" size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[WORK IT SAFE]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="455" y="2" width="100" height="43" uuid="d8c3c06c-4377-4b29-ac46-106384f8601a"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="11" y="68" width="533" height="60" uuid="12c0b157-4ef3-4a57-907b-537586eba95d"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Candara" size="28" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CURSO DE ALTURAS CADUCADO Y VIGENTE]]></text>
+			</staticText>
+			<line>
+				<reportElement x="-12" y="163" width="582" height="1" forecolor="#FFCC00" backcolor="#FFCC00" uuid="58c96681-7ae4-4865-bdf4-c70c62c352c6"/>
+				<graphicElement>
+					<pen lineWidth="5.0"/>
+				</graphicElement>
+			</line>
+			<image>
+				<reportElement x="11" y="15" width="95" height="68" uuid="6ddd6da0-7744-4750-b92c-adda179bc9df"/>
+				<imageExpression><![CDATA["C:\\Users\\Jurggen Acevedo\\Documents\\NetBeansProjects\\WIS\\web\\resources\\img\\logo.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<summary>
+		<band height="361" splitType="Stretch">
+			<areaChart>
+				<chart>
+					<reportElement x="26" y="131" width="499" height="150" uuid="6a444977-35bd-463b-9ca6-94da92f9ae1a"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<categoryDataset>
+					<categorySeries>
+						<seriesExpression><![CDATA[$F{Cursos_De_Altura}]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{Cursos_De_Altura}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{TOTAL}]]></valueExpression>
+					</categorySeries>
+				</categoryDataset>
+				<areaPlot>
+					<plot/>
+					<categoryAxisFormat>
+						<axisFormat/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat/>
+					</valueAxisFormat>
+				</areaPlot>
+			</areaChart>
+		</band>
+	</summary>
+</jasperReport>

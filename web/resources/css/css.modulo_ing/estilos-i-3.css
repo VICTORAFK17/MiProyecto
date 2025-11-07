@@ -1,0 +1,32 @@
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="password"]{
+    height: auto;
+    font-size: 15px;
+    width: 99%;
+    padding: 10px;
+    border: 1px solid #aaa;
+}
+selectOneMenu{
+    height: auto;
+    font-size: 15px;
+    width: 97%;
+    padding: 10px;
+    border: 1px solid #aaa;
+}
+selectItems{
+    height: auto;
+    font-size: 15px;
+    width: 97%;
+    padding: 10px;
+    border: 1px solid #aaa;  
+}
+.input-contenedor{
+    width: 98%;
+    margin: 3px ;
+    margin-bottom: 5px;
+    border: 0px solid #aaa;
+}

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="44f720e6-b089-432f-a60d-701420470dfc">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="txtUsuario" class="java.lang.String"/>
+	<field name="cantidad" class="java.lang.Integer"/>
+	<field name="elemento" class="java.lang.String"/>
+	<field name="serial" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="128" splitType="Stretch">
+			<staticText>
+				<reportElement x="197" y="63" width="159" height="46" uuid="99a0381d-b0ea-47ea-9c62-ab54007dbadf"/>
+				<textElement>
+					<font fontName="Candara" size="24" isBold="true"/>
+				</textElement>
+				<text><![CDATA[INVENTARIO]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="-18" y="-7" width="590" height="7" forecolor="#FFCC00" backcolor="#FFCC00" uuid="d809606d-886f-4ea9-b1c6-0473442d7a18"/>
+			</rectangle>
+			<image>
+				<reportElement x="33" y="41" width="95" height="68" uuid="752e00b8-ac4b-4327-a6ea-02f277d5b432"/>
+				<imageExpression><![CDATA["C:\\Users\\Jurggen Acevedo\\Documents\\NetBeansProjects\\WIS\\web\\resources\\img\\logo.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch">
+			<staticText>
+				<reportElement x="33" y="15" width="100" height="20" forecolor="#999999" uuid="69d6b499-0604-4cff-bc67-56048254f1b7"/>
+				<textElement>
+					<font fontName="Cambria Math"/>
+				</textElement>
+				<text><![CDATA[Creado por:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="97" y="15" width="100" height="20" forecolor="#999999" uuid="52d114bd-972b-47c9-a139-569ef883bc7d"/>
+				<textElement>
+					<font fontName="Cambria Math"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{txtUsuario}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch">
+			<staticText>
+				<reportElement x="156" y="15" width="100" height="20" uuid="0087f9ee-2d3e-4fcd-9b5a-ced6c7335f36"/>
+				<textElement>
+					<font fontName="Cambria Math" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Elemento:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="285" y="15" width="100" height="20" uuid="d00f2745-ba89-4bee-951d-3e5092ae44b0"/>
+				<textElement>
+					<font fontName="Cambria Math" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Serial:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="415" y="15" width="129" height="20" uuid="1cba60ce-65bd-4a26-b8f3-85be95827c99"/>
+				<textElement>
+					<font fontName="Cambria Math" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tipo de elemento:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="33" y="15" width="100" height="20" uuid="c3cafe22-b073-4325-afdd-6515f8e509bd"/>
+				<textElement>
+					<font fontName="Cambria Math" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cantidad:]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="37" splitType="Stretch">
+			<textField>
+				<reportElement x="33" y="0" width="100" height="20" uuid="66d47828-6b34-440b-91d5-fcc8042893c9"/>
+				<textElement>
+					<font fontName="Cambria Math"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="157" y="0" width="100" height="20" uuid="87ad6a5d-5305-4f02-8831-5cc17d8b3607"/>
+				<textElement>
+					<font fontName="Cambria Math"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{elemento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="285" y="0" width="100" height="20" uuid="ae72918b-f0e3-4117-8653-6763efebb88d"/>
+				<textElement>
+					<font fontName="Cambria Math"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{serial}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="415" y="0" width="100" height="20" uuid="06f0190d-2936-49d2-a37a-c6460a30bfe3"/>
+				<textElement>
+					<font fontName="Cambria Math"/>
+				</textElement>
+				<text><![CDATA[Herramienta]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

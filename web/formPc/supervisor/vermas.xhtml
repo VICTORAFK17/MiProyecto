@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+    <head>
+    <meta charset="UTF-8" />
+    <title>WORK IT SAFE</title> 
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0" />
+    <!-- Estilos -->
+    <link rel="shortcut icon" href="../../resources/img/logo.png" />
+    <link href="../../resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.index_principal/animate.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_sup/estilos-s-2_1.css" rel="stylesheet" type="text/css"/>
+    </head>
+    <body>
+        <div class="container-fluid tablast"><br />
+            <div style="text-align: center">
+                <h3>#{pagesIng.C71}</h3>
+            </div>
+            <table style="text-align: center" class="table table-responsive-sm">
+                <h:form>
+                    <h:inputHidden id="idUsuario" value="#{fichaControler.ftrabajador.idfichatrabajador}"> </h:inputHidden>
+                </h:form>
+                <tr>
+                    <th>#{pagesIng.C8}</th>
+                    <th>#{pagesIng.C9}</th>
+                    <th>#{pagesIng.D1}</th>
+                    <th>#{pagesIng.D2}</th>
+                </tr>
+                <tr>
+                    <td>#{fichaControler.ftrabajador.nombres}</td>
+                    <td>#{fichaControler.ftrabajador.apellidos}</td>
+                    <td>#{fichaControler.ftrabajador.documento}</td>
+                    <td>#{fichaControler.ftrabajador.celular}</td>
+                </tr>
+                <tr>
+                    <th>#{pagesIng.D3}</th>
+                    <th>#{pagesIng.D4}</th>
+                    <th>#{pagesIng.D5}</th>
+                    <th>#{pagesIng.D6}</th>
+                </tr>
+                <tr>
+                    <td>#{fichaControler.ftrabajador.telefono}</td>
+                    <td>#{fichaControler.ftrabajador.direccion} </td>
+                    <td>#{fichaControler.ftrabajador.barrio}</td>
+                    <td>#{fichaControler.ftrabajador.fechadeNacimiento}</td>
+                </tr>
+                <tr>
+                    <th>#{pagesIng.D7}</th>
+                    <th>#{pagesIng.D8}</th>
+                    <th>#{pagesIng.D9}</th>
+                    <th>#{pagesIng.E1}</th>
+                </tr>
+                <tr>
+                    <td>#{fichaControler.ftrabajador.estadoCivilIdFK.estadoCivil}</td>
+                    <td>#{fichaControler.ftrabajador.sucursalesIdFK.cuidad}</td>
+                    <td>#{fichaControler.ftrabajador.grupoSanguineoIdFK.grupoSanguineo}</td>
+                    <td>#{fichaControler.ftrabajador.seguroSocialIdFK.seguro}</td>
+                </tr>
+                <tr>
+                </tr>
+                <tr>
+                    <th>#{pagesIng.E2}</th>
+                    <th>#{pagesIng.E3}</th>
+                    <th>#{pagesIng.E4}</th>
+                    <th>#{pagesIng.E5}</th>
+                </tr>
+                <tr>
+                    <td>#{fichaControler.ftrabajador.cursoAlturaIdFK.cursosDeAltura}</td>
+                    <td>#{fichaControler.ftrabajador.EPSIdFK.eps}</td>
+                    <td>#{fichaControler.ftrabajador.ARLIdFK.arl}</td>
+                    <td>#{fichaControler.ftrabajador.fondodePensionIdFK.fondodePension}</td>
+                </tr>
+                <tr>
+                    <th colspan="4">#{pagesIng.E6}</th>
+                </tr>
+                <tr>
+                    <td colspan="4">#{fichaControler.ftrabajador.usuariosIdFK.correo}</td>
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <h:form>
+                            <a class="button" href="index_supervisor.xhtml" style="text-decoration: none" >#{indexEt.Volver}</a> <br />    
+                        </h:form>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </body>
+</html>

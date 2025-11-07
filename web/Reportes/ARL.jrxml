@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7dd380af-8875-4418-9a48-6cec146c810b">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="97"/>
+	<queryString>
+		<![CDATA[SELECT
+     arl.`arl`,
+     count(ARL_Id_FK) AS Total
+FROM
+     `arl` arl,
+     `ficha_trabajador` ficha_trabajador
+WHERE
+     ARL_Id_FK = Id_ARL
+GROUP BY
+     ARL]]>
+	</queryString>
+	<field name="arl" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="Total" class="java.lang.Long"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="133" splitType="Stretch">
+			<staticText>
+				<reportElement x="224" y="11" width="100" height="20" uuid="d74e0724-3b36-4ead-9fa3-503dce46589e"/>
+				<textElement>
+					<font fontName="Candara" size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[WORK IT SAFE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="131" y="42" width="309" height="37" uuid="8ce0325a-0880-4d61-bbfd-7cb996932e97"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Candara" size="28" isBold="true"/>
+				</textElement>
+				<text><![CDATA[EPS CON MAS AFILIADOS]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="455" y="0" width="100" height="20" uuid="9a108cfd-8cf5-4e35-8eec-f48958337d09"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="-19" y="93" width="595" height="1" forecolor="#FFCC00" backcolor="#FFCC00" uuid="cda26668-e466-4f80-aa35-61249dfea79b"/>
+				<graphicElement>
+					<pen lineWidth="5.0"/>
+				</graphicElement>
+			</line>
+			<image>
+				<reportElement x="16" y="11" width="95" height="68" uuid="205dfb1b-b665-4c44-b967-1bb35d349209"/>
+				<imageExpression><![CDATA["C:\\Users\\Jurggen Acevedo\\Documents\\NetBeansProjects\\WIS\\web\\resources\\img\\logo.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<summary>
+		<band height="222" splitType="Stretch">
+			<barChart>
+				<chart>
+					<reportElement x="96" y="16" width="344" height="176" uuid="77cc5ab6-62bb-4e73-a243-b5b0e4e4f98c"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<categoryDataset>
+					<categorySeries>
+						<seriesExpression><![CDATA[$F{arl}]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{arl}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{Total}]]></valueExpression>
+					</categorySeries>
+				</categoryDataset>
+				<barPlot>
+					<plot/>
+					<itemLabel/>
+					<categoryAxisFormat>
+						<axisFormat/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat/>
+					</valueAxisFormat>
+				</barPlot>
+			</barChart>
+		</band>
+	</summary>
+</jasperReport>

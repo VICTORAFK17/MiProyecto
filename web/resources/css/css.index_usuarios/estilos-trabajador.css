@@ -1,0 +1,200 @@
+body {
+	font-size: 12px;
+	font-family: sans-serif;
+	background: #2c3e50;
+        box-sizing: border-box;
+	margin:0px;
+	padding:0px;
+	font-family: Helvetica Neue; 
+}
+
+div#titulo{
+	width:100%;
+}
+
+p#subheader{
+	text-align: center;
+	color:#cecece;
+	margin-top:40px;
+	font-size: 3em;
+}
+
+
+div#titulo2{
+	width:100%;
+	margin-top:70px;
+}
+
+p#subheader2{
+	text-align: center;
+	color:#cecece;
+	margin-top:80px;
+	font-size: 3em;
+}
+
+div#container{
+    margin-left: 6%;
+	width: 91%;
+	
+	
+}
+
+/*Estilos Generales*/
+
+.button1{
+    
+    height: 200px;
+	background:#606060;
+	color:#fff;
+	display:inline-block;
+	font-size:1.50em;
+	margin:20px;
+	padding:10px 0;
+	text-align:center;
+	width:100px;
+	text-decoration:none;
+	box-shadow:0px 3px 0px #373c3c;
+}
+
+.button2{
+    height: 200px;
+	background:#606060;
+	color:#fff;
+	display:inline-block;
+	font-size:1.50em;
+	margin:20px;
+	padding:10px 0;
+	text-align:center;
+	width:100px;
+	text-decoration:none;
+	box-shadow:0px 3px 0px #373c3c;
+}
+
+.button3{
+    height: 200px;
+	background:#606060;
+	color:#fff;
+	display:inline-block;
+	font-size:1.50em;
+	margin:20px;
+	padding:10px 0;
+	text-align:center;
+	width:100px;
+	text-decoration:none;
+	box-shadow:0px 3px 0px #373c3c;
+}
+
+/*Boton 1*/
+ 
+.button1 span {
+	margin-right:10px;
+}
+
+/*Boton 2*/
+
+.button2 span {
+	margin-right:10px;
+}
+
+/*Boton 3*/
+
+.button3 span {
+	margin-right:10px;
+}
+ 
+/*Colores boton 1*/
+.button1 {
+	background:#b9b9b9;
+	box-shadow:0px 3px 0px #b55704;
+}
+
+/*Colores boton 2*/
+ 
+.button2 {
+	background:#b9b9b9;
+	box-shadow:0px 3px 0px #266792;
+}
+
+/*Colores boton 3*/
+
+.button3 {
+	background:#b9b9b9;
+	box-shadow:0px 3px 0px #b55704;
+}
+ 
+/*Tamaños boton 1*/
+
+.button1 {
+	width:160px;
+    border-radius:50px;
+}
+ 
+/*Tamaños boton 2*/
+
+.button2 {
+	width:160px;
+    border-radius:50px;
+}
+
+/*Tamaños boton 3*/
+
+.button3 {
+	width:160px;
+    border-radius:50px;
+}
+ 
+/*Efectos, Hover botones*/
+
+.button1:hover {
+	box-shadow:0px 0px 0px;
+	padding-top:7px;
+}
+
+.button2:hover {
+	box-shadow:0px 0px 0px;
+	padding-top:7px;
+}
+
+.button3:hover {
+	box-shadow:0px 0px 0px;
+	padding-top:7px;
+}
+
+p.texto{
+    margin-top: -50px;
+}
+
+/*Efectos, Hover botones*/
+
+p.texto{
+    
+	font-size: 1em;
+	color:white;
+	text-align: center;
+	padding-top: -6px;
+	opacity: .6;
+	-webkit-transition: padding-top .5s;
+}
+
+a:hover p.texto{
+    
+	padding-top: 20px;
+	opacity: 22;
+}
+
+
+img.icon{
+	display: block;
+	margin:65px auto;
+	background-color: rgba(255, 0, 0, 0);
+	width:50px;
+	padding:0px;
+	-webkit-border-radius: 50%;
+	-webkit-box-shadow: 0px 0px 0px 30px rgba(255, 0, 0, 0);
+	-webkit-transition:box-shadow .6s;
+}
+
+
+a:hover img.icon{
+	-webkit-box-shadow:0px 0px 0px 0px rgba(255, 0, 0, 0.6);
+}

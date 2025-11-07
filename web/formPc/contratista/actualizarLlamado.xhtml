@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:a="http://xmlns.jcp.org/jsf/passthrough"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <!-- Idiomas -->
+    <f:view locale="#{languageServlet.idiomaSeleccionado}" />
+<h:head>
+    <meta charset="UTF-8"/>
+    <title>WORK IT SAFE</title> 
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, maximum-scale=3.0, minimum-scale=1.0"/>
+    <!-- Estilos -->
+    <link rel="shortcut icon" href="../../resources/img/logo.png"/>
+    <link href="../../resources/css/css.index_principal/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.index_principal/animate.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/css/css.modulo_con/estilos-c-8.css" rel="stylesheet" type="text/css"/>
+    <link href="../../resources/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet" type="text/css"/>
+</h:head>
+<h:body>
+    <div class="container">
+        <h:form class="formulario animated fadeInDown" id="needs-validation" a:novalidate="form"><br></br>
+            <h:inputHidden id="idLlamadosAtencion" value="#{llamadosControler.llamadosAtencion.idLlamadosAtencion}"></h:inputHidden>
+            <h1 class="animated  fadeInDown">#{pagesIng.A1}</h1>
+            <div class="input-contenedor">
+                <h:outputLabel class="fas fa-id-badge icon" for="tipoEl" value=" #{pagesIng.A2}"></h:outputLabel>
+                <h:selectOneMenu   class="form-control"  id="tipoEl" value="#{llamadosControler.tipoDeLlamado.idTipoLlamado}">
+                    <f:selectItems value="#{llamadosControler.listaLlamado}"  
+                                       var="tp" 
+                                       itemValue="#{tp.idTipoLlamado}"
+                                       itemLabel="#{tp.llamado}"/>
+                    </h:selectOneMenu>
+            </div>
+            <div class="input-contenedor animated fadeInDown">
+                <h:outputLabel class="fas fa-align-left icon" for="descripcion" value=" #{pagesIng.descripcion}"></h:outputLabel>
+                <h:inputTextarea class="form-control" id="descripcion" value="#{llamadosControler.llamadosAtencion.descripcionLlamados}"></h:inputTextarea>
+                <h:message for="descripcion" errorClass="text-danger"></h:message> 
+            </div>
+            <div class="input-contenedor">
+                <h:outputLabel class="fas fa-id-card icon" for="tipoTra" value=" #{pagesIng.documenttrabajador}"></h:outputLabel>
+                <h:selectOneMenu   class="form-control"  id="tipoTra" value="#{llamadosControler.ftrabajador.idfichatrabajador}">
+                    <f:selectItems value="#{llamadosControler.listaFichaTrabajador}"  
+                                       var="tpS" 
+                                       itemValue="#{tpS.idfichatrabajador}"
+                                       itemLabel="#{tpS.documento}"/>
+                    </h:selectOneMenu>
+            </div>
+            <p>
+                <h:commandButton class="button" value="#{pagesIng.Actualizar}" action="index_contratista" actionListener="#{llamadosControler.actualizarLlamado()}"></h:commandButton><br/>
+                <a class="button" href="index_contratista.xhtml" style="text-decoration: none" >#{indexEt.Volver}</a> <br /> <br />     
+            </p>
+        </h:form>
+        <h:messages globalOnly="true" showDetail="true" errorClass="text-danger" infoClass="text-success"/>
+    </div>
+</h:body>
+</html> 
